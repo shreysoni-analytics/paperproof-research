@@ -5,6 +5,7 @@ import csv
 import os
 from pathlib import Path
 import re
+from secrets import compare_digest
 import subprocess
 import sys
 from threading import Lock
@@ -14,7 +15,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -27,7 +28,10 @@ ARMS={'default','adaptive','blanket'}
 ID=re.compile(r'[0-9a-f]{32}')
 NO_WINDOW=getattr(subprocess,'CREATE_NO_WINDOW',0)
 JSON_LIMIT=48_000
+BRIDGE_LIMIT=2_000_000
 LOOPBACK_HOST=re.compile(r'(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?',re.IGNORECASE)
+EXTENSION_ID=re.compile(r'[a-p]{32}')
+EXTENSION_ROUTE=re.compile(r'/api/extension/(?:export|status/[0-9a-f]{32})')
 
 
 def stored_bytes(directory):
@@ -57,6 +61,12 @@ class URLInput(BaseModel):
 class PolicyInput(BaseModel):
     model_config=ConfigDict(extra='forbid')
     overrides: dict[str,str]=Field(max_length=600)
+
+
+class ReviewInput(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    section: str=Field(min_length=1,max_length=2048)
+    decision: str|None=Field(default=None,max_length=12)
 
 
 class Jobs:
@@ -112,7 +122,7 @@ class Jobs:
 
     @staticmethod
     def process(folder):
-        env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME')}
+        env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME','PAPERPROOF_BRIDGE_TOKEN')}
         with (folder/'worker.log').open('wb') as log:
             try:
                 with subprocess.Popen([sys.executable,'-B','-m','backend.worker',str(folder)],
@@ -153,6 +163,11 @@ def research_payload():
 
 def create_app(data_dir=None):
     jobs=Jobs(Path(data_dir or os.environ.get('PAPERPROOF_DATA',APP/'local-data')).resolve())
+    extension_id=os.environ.get('PAPERPROOF_EXTENSION_ID','')
+    bridge_token=os.environ.get('PAPERPROOF_BRIDGE_TOKEN','')
+    extension_origin=f'chrome-extension://{extension_id}' if (
+        EXTENSION_ID.fullmatch(extension_id) and re.fullmatch(r'[A-Za-z0-9+/=_-]{32,128}',bridge_token)
+    ) else None
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -165,6 +180,8 @@ def create_app(data_dir=None):
 
     @app.middleware('http')
     async def local_only(request:Request,call_next):
+        is_bridge=EXTENSION_ROUTE.fullmatch(request.scope['path']) is not None
+        allowed_origin=False
         try:
             hosts=request.headers.getlist('host')
             host=hosts[0] if len(hosts)==1 else ''
@@ -172,21 +189,40 @@ def create_app(data_dir=None):
             if valid_host:
                 urlsplit('//'+host).port  # Validate the numeric range before using request.url.
             origin=request.headers.get('origin')
-            if origin:
+            if is_bridge:
+                allowed_origin=(extension_origin is not None and request.headers.getlist('origin')==[extension_origin])
+                valid_host &= allowed_origin and host.split(':',1)[0]=='127.0.0.1'
+            elif origin:
                 parsed=urlsplit(origin)
                 valid_host &= parsed.scheme in ('http','https') and parsed.netloc==host and not (parsed.path or parsed.query or parsed.fragment)
-            valid_host &= request.headers.get('sec-fetch-site')!='cross-site'
+            valid_host &= is_bridge or request.headers.get('sec-fetch-site')!='cross-site'
         except ValueError:
             valid_host=False
         if not valid_host:
             return JSONResponse({'detail':'This service accepts same-origin loopback requests only.'},status_code=403)
-        if request.method=='POST' and (request.url.path=='/api/jobs/url' or request.url.path.endswith('/policy')):
+        if is_bridge:
+            bridge_headers={'Access-Control-Allow-Origin':extension_origin,'Cache-Control':'no-store','Vary':'Origin'}
+            if request.method=='OPTIONS':
+                requested={part.strip().lower() for part in request.headers.get('access-control-request-headers','').split(',') if part.strip()}
+                if request.headers.get('access-control-request-method')!='POST' or not requested<={'authorization','content-type'}:
+                    return Response(status_code=403,headers=bridge_headers)
+                return Response(status_code=204,headers=bridge_headers|{
+                    'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Authorization, Content-Type',
+                    'Access-Control-Allow-Private-Network':'true'})
+            authorization=request.headers.getlist('authorization')
+            if request.method!='POST' or len(authorization)!=1 or not compare_digest(
+                authorization[0].encode(),f'Bearer {bridge_token}'.encode()
+            ):
+                return JSONResponse({'detail':'PaperProof pairing was refused.'},status_code=401,headers=bridge_headers)
+        if request.method=='POST' and (request.url.path=='/api/jobs/url' or request.url.path.endswith(('/policy','/review-status'))):
             length=request.headers.get('content-length','')
             if request.headers.get('transfer-encoding') or not re.fullmatch(r'[0-9]{1,12}',length):
                 return JSONResponse({'detail':'A bounded JSON request with Content-Length is required.'},status_code=411)
             if int(length)>JSON_LIMIT:
                 return JSONResponse({'detail':'The JSON request exceeds the 48 KB limit.'},status_code=413)
         response=await call_next(request)
+        if is_bridge and allowed_origin:
+            response.headers.update(bridge_headers)
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='no-referrer'
         response.headers['X-Frame-Options']='DENY'
@@ -200,6 +236,54 @@ def create_app(data_dir=None):
     @app.get('/api/health')
     def health():
         return {'status':'ok','mode':'local'}
+
+    @app.post('/api/extension/export',status_code=202)
+    async def approved_export(request:Request):
+        length=request.headers.get('content-length','')
+        if request.headers.get('transfer-encoding') or not re.fullmatch(r'[0-9]{1,8}',length):
+            raise HTTPException(411,'A bounded snapshot with Content-Length is required.')
+        if not 0<int(length)<=BRIDGE_LIMIT:
+            raise HTTPException(413,'Approved snapshots must be between 1 byte and 2 MB.')
+        if request.headers.get('content-type','').split(';',1)[0].lower()!='text/html':
+            raise HTTPException(415,'Send the approved inert HTML snapshot.')
+        content=bytearray()
+        async for block in request.stream():
+            if len(content)+len(block)>int(length):
+                raise HTTPException(413,'The snapshot exceeded its declared length.')
+            content.extend(block)
+        if len(content)!=int(length):
+            raise HTTPException(422,'The snapshot is incomplete.')
+        try:
+            snapshot=await run_in_threadpool(upload_snapshot,'approved-snapshot.html',bytes(content))
+        except SourceError as error:
+            raise source_error(error) from error
+        if not snapshot.capture_scope:
+            raise HTTPException(422,'Use the approved Chrome extension snapshot.')
+        job=await run_in_threadpool(jobs.enqueue,'PaperProof browser export','audit',snapshot=snapshot,
+            managed_export=True,audit_pdf_name='paperproof-export.pdf')
+        return {'id':job['id'],'state':job['state']}
+
+    @app.post('/api/extension/status/{id}')
+    def managed_status(id:str,request:Request):
+        if request.headers.get('content-length','0')!='0' or request.headers.get('transfer-encoding'):
+            raise HTTPException(413,'The status request does not accept a body.')
+        folder=jobs.directory(id)
+        if not read(folder/'input.json').get('managed_export'):
+            raise HTTPException(404,'Managed export not found.')
+        state=read(folder/'state.json')
+        result={'state':state['state']}
+        if state['state']=='completed':
+            report=read(folder/'report.json')
+            review=report.get('section_review') or {}
+            result.update(match=report['audit']['match']['status'],verified=report['audit']['verification_run'],
+                sections=sum(bool(group['issues'] or group['rows']) for group in review.get('sections',())),
+                unresolved=review.get('counts',{}).get('unresolved',0))
+            findings=folder/'review-status.json'
+            result['confirmed']=sum(value=='confirmed' for value in read(findings).values()) if findings.is_file() else 0
+            child=next((row for row in jobs.history() if row.get('parent')==id and row['mode']=='candidate'),None)
+            if child:
+                result.update(recovery=child['state'],candidate=child['id'])
+        return result
 
     @app.get('/api/jobs')
     def list_jobs():
@@ -316,6 +400,33 @@ def create_app(data_dir=None):
         if not path.is_file():
             raise HTTPException(404,'The integrity report is unavailable.')
         return read(path)
+
+    @app.get('/api/jobs/{id}/review-status')
+    def review_status(id:str):
+        path=jobs.directory(id)/'review-status.json'
+        return read(path) if path.is_file() else {}
+
+    @app.post('/api/jobs/{id}/review-status')
+    def revise_review(id:str,payload:ReviewInput):
+        folder=jobs.directory(id)
+        report_path=folder/'report.json'
+        if not report_path.is_file():
+            raise HTTPException(409,'Wait for the PDF audit before marking findings.')
+        report=read(report_path)
+        summary=report.get('section_review') or (report.get('candidate_audit') or {}).get('section_review') or {}
+        if payload.decision not in (None,'reviewed','dismissed','confirmed') or not any(
+            section['id']==payload.section and (section['issues'] or section['rows']) for section in summary.get('sections',())
+        ):
+            raise HTTPException(422,'Choose a flagged section and a valid review decision.')
+        path=folder/'review-status.json'
+        with jobs.lock:
+            decisions=read(path) if path.is_file() else {}
+            if payload.decision is None:
+                decisions.pop(payload.section,None)
+            else:
+                decisions[payload.section]=payload.decision
+            write(path,decisions)
+        return decisions
 
     @app.get('/api/jobs/{id}/artifact/{asset}')
     def artifact(id:str,asset:str):

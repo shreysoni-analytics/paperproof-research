@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperProof · Review inbox</title><link rel="stylesheet" href="assistant.css"></head>
+<body data-view="inbox">
+  <header class="mast"><span class="mark" aria-hidden="true">P</span><strong>PaperProof</strong></header>
+  <main>
+    <section class="hero"><p class="eyebrow">Private to this Chrome profile</p><h1>Review inbox</h1>
+      <p>Earlier site risks and PDF audits reflect the source at the time of inspection.</p><p id="notice" role="status"></p>
+    </section>
+    <section id="selected" class="group" hidden></section>
+    <section class="group">
+      <div class="toolbar">
+        <label>Search history<input type="search" id="search" placeholder="Site or finding"></label>
+        <label>Type<select id="kind"><option value="">All findings</option><option value="risk">Potential risks</option><option value="audit">PDF audits</option></select></label>
+        <label>Status<select id="review"><option value="">All statuses</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="dismissed">Dismissed</option></select></label>
+        <button class="quiet" id="refresh">Refresh audits</button>
+        <button class="danger" id="clear">Clear inbox history</button>
+      </div>
+      <p id="result-count"></p><div id="records"></div>
+    </section>
+  </main>
+  <script type="module" src="assistant.js"></script>
+</body>
+</html>

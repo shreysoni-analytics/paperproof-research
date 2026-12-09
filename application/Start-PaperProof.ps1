@@ -1,6 +1,7 @@
 param(
     [ValidateRange(1025,65535)][int]$Port = 8040,
-    [switch]$UseExistingBuild
+    [switch]$UseExistingBuild,
+    [ValidatePattern('^[a-p]{32}$')][string]$ExtensionId
 )
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
@@ -25,6 +26,14 @@ try {
     }
     Write-Host 'Live analysis uses an installed, current Google Chrome with the browser sandbox enabled.'
     Write-Host "PaperProof is available at http://127.0.0.1:$Port/"
+    if ($ExtensionId) {
+        $paperproofKeyBytes = New-Object byte[] 32
+        $paperproofRandom = [Security.Cryptography.RandomNumberGenerator]::Create()
+        try { $paperproofRandom.GetBytes($paperproofKeyBytes) } finally { $paperproofRandom.Dispose() }
+        $env:PAPERPROOF_EXTENSION_ID = $ExtensionId
+        $env:PAPERPROOF_BRIDGE_TOKEN = [Convert]::ToBase64String($paperproofKeyBytes)
+        Write-Host "Pairing key for this session: $env:PAPERPROOF_BRIDGE_TOKEN"
+    }
     & $paperproofPython -B -m uvicorn backend.server:create_app --factory --host 127.0.0.1 --port $Port --no-proxy-headers
     exit $LASTEXITCODE
 } finally {

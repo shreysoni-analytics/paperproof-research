@@ -178,6 +178,8 @@ def run_audit(folder,command,snapshot,browser_version,capture_quality,blocked,st
             'audit':{'pdf_name':command['audit_pdf_name'],'sha256':digest,'verification_run':verification_run,'match':match},
             'recovery':{'state':'not_applicable','selected_candidate':None,'first_accepted_candidate':None,'fallback':False,
                         'candidate_exports':0,'selected_interventions':0,'attempts':[],'seconds':0,'unresolved_required':[]}}
+    if command.get('managed_export'):
+        report['managed_export']=True
     if verification_run:
         report['section_review']=section_summary(assessed,matched=match['status']=='matched')
     write(folder/'report.json',report)
@@ -271,7 +273,7 @@ def run(folder):
                 context.close()
             if not units:
                 raise SourceError('No supported text, link or table content was found in the source.')
-            if 'audit_pdf_name' in command:
+            if 'audit_pdf_name' in command and not command.get('managed_export'):
                 return run_audit(folder,command,snapshot,browser_version,capture_quality,blocked,started,
                                  units,signals,inspected,source_title)
             progress(folder,'Inferring export policy',detail=f'{len(units)} source units inventoried.')
@@ -294,6 +296,9 @@ def run(folder):
                 metadata=pdf_metadata(target)
                 if metadata['pages']>MAX_PAGES or metadata['bytes']>18_000_000:
                     raise SourceError('The export exceeded the PDF resource limit.')
+                if command.get('managed_export'):
+                    return run_audit(folder,command,snapshot,browser_version,capture_quality,blocked,started,
+                                     units,signals,inspected,source_title)
                 progress(folder,f'Verifying {arm} structure, visibility and function')
                 results[arm]=verify(target,ordered)
                 outputs[arm]=metadata|{'interventions':count,'seconds':round(perf_counter()-begin,4)}

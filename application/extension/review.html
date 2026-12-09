@@ -67,8 +67,10 @@
 
           <div class="save">
             <label class="check"><input id="approval" type="checkbox"><span>I reviewed this snapshot and removed sensitive information.</span></label>
+            <button id="export-pdf" type="button" class="primary" disabled>Save with PaperProof</button>
             <button id="save" type="button" class="primary" disabled>Save sanitized HTML</button>
-            <p>Import the saved file into PaperProof using Audit an existing PDF or Generate and recover a PDF.</p>
+            <p>Save with PaperProof sends the approved snapshot to the paired local app. It creates and audits a PDF for you to review and download. Save sanitized HTML to audit an existing PDF.</p>
+            <p id="export-status" role="status"></p>
           </div>
         </section>
       </div>

@@ -1,11 +1,16 @@
 {
   "manifest_version": 3,
   "name": "PaperProof Capture",
-  "version": "0.2.0",
-  "minimum_chrome_version": "116",
-  "description": "Review and save an inert snapshot of content already rendered in the current tab.",
-  "permissions": ["activeTab", "scripting"],
-  "action": { "default_title": "Capture with PaperProof" },
+  "version": "0.2.1",
+  "minimum_chrome_version": "120",
+  "description": "Spot possible document print risks and audit approved exports locally.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage", "alarms"],
+  "optional_host_permissions": ["https://*/*", "http://127.0.0.1/*"],
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "PaperProof document review" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' http://127.0.0.1:*"
+  },
   "background": { "service_worker": "background.js" },
   "incognito": "not_allowed"
 }

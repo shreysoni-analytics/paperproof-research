@@ -454,6 +454,45 @@ def test_pdf_addition_screen_distinguishes_reflow_from_new_text(tmp_path):
     assert result['total']==1 and 'clearances' in result['examples'][0]['text']
 
 
+def test_extension_origin_authentication_limits_and_generated_pdf_audit(tmp_path,monkeypatch):
+    ext='abcdefghijklmnoabcdefghijklmnopq'[:32].replace('q','a')
+    secret='local_bridge_test_key_'+'A'*32
+    monkeypatch.setenv('PAPERPROOF_EXTENSION_ID',ext)
+    monkeypatch.setenv('PAPERPROOF_BRIDGE_TOKEN',secret)
+    root='http://127.0.0.1:8040'
+    origin='chrome-extension://'+ext
+    headers={'Origin':origin,'Authorization':'Bearer '+secret,'Content-Type':'text/html'}
+    html=b'''<!doctype html><title>Stormwater inspection guide</title>
+    <meta name="paperproof-capture-v1" content="main;open=0;closed=0;hidden=0;unsupported=0">
+    <main><h1>Stormwater inspection guide</h1>
+    <p>Inspect the lower drainage outlet after prolonged heavy rainfall.</p>
+    <p>Record sediment depth in the maintenance log before clearing debris.</p></main>'''
+    with TestClient(create_app(tmp_path),base_url=root) as client:
+        endpoint='/api/extension/export'
+        assert client.post(endpoint,content=html,headers=headers|{'Origin':'https://example.org'}).status_code==403
+        assert client.post(endpoint,content=html,headers=headers|{'Authorization':'wrong'}).status_code==401
+        assert client.post(endpoint,content=html,headers=headers|{'Host':'localhost:8040'}).status_code==403
+        assert client.post('/api/jobs/url',json={'url':'https://www.irs.gov/'},headers={'Origin':origin}).status_code==403
+        preflight=client.options(endpoint,headers={'Origin':origin,'Access-Control-Request-Method':'POST',
+            'Access-Control-Request-Headers':'authorization, content-type'})
+        assert preflight.status_code==204 and preflight.headers['Access-Control-Allow-Origin']==origin
+        assert client.post(endpoint,content=b'x'*(2_000_001),headers=headers).status_code==413
+        assert client.post(endpoint,content=b'<p>Not an approved capture</p>',headers=headers).status_code==422
+        response=client.post(endpoint,content=html,headers=headers)
+        assert response.status_code==202,response.text
+        id=response.json()['id']
+        result=wait_for(client,id)
+        assert result['state']=='completed',result
+        report=client.get(f'/api/jobs/{id}/report').json()
+        assert report['managed_export'] and report['audit']['verification_run']
+        assert set(report['outputs'])=={'default'}
+        assert client.get(f'/api/jobs/{id}/artifact/default.pdf').content.startswith(b'%PDF-')
+        status=client.post(f'/api/extension/status/{id}',headers=headers)
+        assert status.status_code==200 and status.json()['state']=='completed'
+        assert 'units' not in status.json() and 'source' not in status.json()
+        assert client.post(f'/api/extension/status/{id}',content=b'body',headers=headers).status_code==413
+
+
 @pytest.mark.skipif(os.name!='nt',reason='Windows readers can deny replacement while holding a file handle')
 def test_atomic_job_status_update_retries_a_windows_sharing_error(tmp_path,monkeypatch):
     path=tmp_path/'state.json'

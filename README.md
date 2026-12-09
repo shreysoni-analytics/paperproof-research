@@ -1,5 +1,7 @@
 # PaperProof
 
+The local `v0.2` development branch adds an opt-in Chrome side panel, review inbox and audited browser export. The published release and the experimental evidence described below are available from the preserved `v0.1.0` tag. [v0.2 installation and workflow](application/PROACTIVE_REVIEW.md) · [Validation](application/V02_VALIDATION.md) · [Screens and demonstration](presentation/v02/README.md)
+
 **Inspect what a webpage loses when it becomes a PDF.** PaperProof is a local research prototype for auditing an existing PDF against a reviewed webpage snapshot and comparing new Chromium exports. It groups potential losses by section and keeps item-level evidence and uncertainty available.
 
 ![PaperProof workspace showing a section finding in an existing PDF audit](presentation/06-audit-sections.png)

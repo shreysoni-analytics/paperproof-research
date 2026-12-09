@@ -162,6 +162,8 @@ export function Workspace({history,demos,active,select,create,busy,error,dismiss
           {run?.state==='completed'?(run.mode==='audit'?(current?.audit?.verification_run?'Audit report ready':'Review required'):'Export completed'):
             run?.state==='failed'?'Run stopped':run?.state==='running'?'Processing':run?.state==='queued'?'Queued':'Ready'}</span>
         {current&&<>
+          {(current.audit||current.candidate_audit)&&<a className="outline-button report-link" href={'#review/'+current.job}
+            aria-label="Open PaperProof Review"><FileText size={15}/> <span>Review</span></a>}
           <a className="outline-button report-link" aria-label="Download integrity report" href={artifact(current.job,'report.md')} onClick={()=>setDownload('Integrity report download requested.')}><ArrowDownToLine size={15}/> <span>Report</span></a>
           <a className="outline-button report-link" aria-label="Download JSON report" href={artifact(current.job,'report.json')} onClick={()=>setDownload('JSON report download requested.')}>JSON</a>
         </>}

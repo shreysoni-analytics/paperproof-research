@@ -68,14 +68,16 @@ def load(playwright,profile,source):
 
 def run(screenshots=None):
     manifest=json.loads((EXTENSION/'manifest.json').read_text(encoding='utf-8'))
-    assert set(manifest['permissions'])=={'activeTab','scripting'}
+    permissions={'activeTab','scripting','sidePanel','storage','alarms'}
+    assert set(manifest['permissions'])==permissions
+    assert set(manifest['optional_host_permissions'])=={'https://*/*','http://127.0.0.1/*'}
     assert not {'host_permissions','content_scripts','optional_permissions','externally_connectable'} & manifest.keys()
     with TemporaryDirectory(prefix='paperproof-extension-test-') as location, sync_playwright() as playwright:
         root=Path(location)
         with load(playwright,root/'unmodified-profile',EXTENSION) as production:
             worker=production.service_workers[0] if production.service_workers else production.wait_for_event('serviceworker')
             assert worker.evaluate('chrome.action.onClicked.hasListeners()')
-            assert set(worker.evaluate('chrome.runtime.getManifest().permissions'))=={'activeTab','scripting'}
+            assert set(worker.evaluate('chrome.runtime.getManifest().permissions'))==permissions
 
         # Chromium's toolbar is outside the Playwright page surface. Run the real action
         # handler and review UI with a test-only host grant for a mocked HTTPS fixture.

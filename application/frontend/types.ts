@@ -42,7 +42,7 @@ export type SectionReview = {
 }
 export type CandidateAudit = {
   parent:string; original_sha256:string; regenerated_sha256:string; source_manifest_sha256:string;
-  match:{status:'matched'|'uncertain'|'mismatch';summary:string}; verification_run:boolean; compared:boolean;
+  match:{status:'matched'|'uncertain'|'mismatch';summary:string;source_title?:string}; verification_run:boolean; compared:boolean;
   link_annotations?:{original:number;regenerated:number};
   section_review:SectionReview|null; seconds:number;
   changes:{id:string;title:string;restored:string[];remaining:string[];unresolved:string[];
@@ -51,6 +51,7 @@ export type CandidateAudit = {
 }
 export type Report = {
   job: string; guided: boolean; browser_version?:string;
+  managed_export?:boolean;
   source: {mode: string; url: string; notes: string[]; blocked_resource_count: number; capture_quality?:CaptureQuality;
     capture_scope?:{region:'main'|'body';open:number;closed:number;hidden:number;unsupported:number}|null};
   units: Unit[]; outputs: {default:Output;adaptive?:Output;blanket?:Output}; seconds: number;

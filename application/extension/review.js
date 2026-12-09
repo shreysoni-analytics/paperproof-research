@@ -22,6 +22,8 @@ function message(text,error=false) {
 function refresh() {
   input('approval').checked=false
   element('save').disabled=true
+  element('export-pdf').disabled=true
+  element('export-status').textContent=''
   const base={excluded,redactions}
   const reviewWithLinks=createSnapshot(capture,{...base,withLinks:true})
   const parsed=new DOMParser().parseFromString(reviewWithLinks,'text/html')
@@ -125,7 +127,10 @@ element('redact').addEventListener('click',redactPhrase)
 input('phrase').addEventListener('keydown',event=>{if(event.key==='Enter') redactPhrase()})
 element('undo').addEventListener('click',()=>{redactions.pop();refresh();input('phrase').focus()})
 input('links').addEventListener('change',refresh)
-input('approval').addEventListener('change',()=>{element('save').disabled=!input('approval').checked})
+input('approval').addEventListener('change',()=>{
+  element('save').disabled=!input('approval').checked
+  element('export-pdf').disabled=!input('approval').checked
+})
 element('clear').addEventListener('click',()=>{
   capture=null
   finalHtml=''
@@ -149,4 +154,20 @@ element('save').addEventListener('click',()=>{
   download.click()
   setTimeout(()=>URL.revokeObjectURL(url),10000)
   message('Download requested. Open the downloaded HTML in PaperProof to continue.')
+})
+element('export-pdf').addEventListener('click',async()=>{
+  if(!input('approval').checked||input('approval').disabled||!finalHtml||!capture)return
+  const button=element('export-pdf')
+  button.disabled=true
+  element('export-status').textContent='Sending the approved snapshot to the local app…'
+  try {
+    const result=await chrome.runtime.sendMessage({kind:'export-approved',html:finalHtml,site:capture.origin,
+      title:element('capture-title').textContent})
+    if(!result?.ok) throw new Error(result?.error||'The local export could not be started.')
+    element('export-status').textContent='The local export is queued. PaperProof Review will show the result.'
+    input('approval').checked=false
+    element('save').disabled=true
+  } catch(error) {
+    element('export-status').textContent=error.message
+  } finally {button.disabled=!input('approval').checked||input('approval').disabled}
 })

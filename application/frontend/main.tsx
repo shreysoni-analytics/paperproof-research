@@ -5,18 +5,23 @@ import type {Demo, Run} from './types'
 import {api} from './api'
 import {Workspace} from './Workspace'
 import {Research} from './Research'
+import {DocumentReview} from './DocumentReview'
 import {Landing,DemoGallery} from './Intro'
 import './styles.css'
 import './Workspace.css'
+import './DocumentReview.css'
 
-type View = 'home'|'workspace'|'demos'|'research'
+type View = 'home'|'workspace'|'demos'|'research'|'review'
+function reviewJob(){return /^#review\/([0-9a-f]{32})$/.exec(location.hash)?.[1]}
 function route():View {
   const page=location.hash.slice(1)
+  if(reviewJob()) return 'review'
   return page==='workspace'||page==='demos'||page==='research'?page:'home'
 }
 
 function App(){
   const [view,setView]=useState(route)
+  const [review,setReview]=useState(reviewJob)
   const [history,setHistory]=useState<Run[]>([])
   const [demos,setDemos]=useState<Demo[]>([])
   const [active,setActive]=useState<string|null>(null)
@@ -37,7 +42,7 @@ function App(){
     refresh()
     api<Demo[]>('/api/demos').then(setDemos).catch(()=>{})
     const timer=window.setInterval(refresh,1300)
-    function hash(){setView(route());window.scrollTo(0,0)}
+    function hash(){setView(route());setReview(reviewJob());window.scrollTo(0,0)}
     window.addEventListener('hashchange',hash)
     return()=>{clearInterval(timer);window.removeEventListener('hashchange',hash)}
   },[refresh])
@@ -90,6 +95,7 @@ function App(){
       <DemoGallery onRun={id=>busy?undefined:create('/api/jobs/demo/'+id,{method:'POST'})}/>
     </>}
     {view==='research'&&<Research/>}
+    {view==='review'&&review&&<DocumentReview key={review} job={review}/>}
     {view!=='workspace'&&<footer className="site-footer">
       <span>PaperProof <span aria-hidden="true">/</span> Document integrity research</span>
       <a href="#research">Explore the evidence <ArrowUpRight size={14}/></a>

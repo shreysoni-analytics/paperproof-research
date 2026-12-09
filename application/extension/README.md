@@ -1,5 +1,7 @@
 # PaperProof Capture for Windows Chrome
 
+For the Chrome side panel, per-site monitoring, review inbox and paired audited export, see the [v0.2 setup and workflow](../PROACTIVE_REVIEW.md). The manual workflow below remains available without local app pairing.
+
 Save a reviewed HTML snapshot of text, headings, lists, tables and open sections already rendered in your Chrome tab. Import the file into the local PaperProof app to audit a PDF you already made or to generate a separate comparison export.
 
 ## Install locally

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperProof · Side panel</title><link rel="stylesheet" href="assistant.css"></head>
+<body data-view="panel">
+  <header class="mast"><span class="mark" aria-hidden="true">P</span><strong>PaperProof</strong><a href="inbox.html" target="_blank">Review inbox ↗</a></header>
+  <main>
+    <section class="hero"><p class="eyebrow" id="mode">This page</p><h1 id="headline">Print integrity</h1>
+      <p id="source">Select a supported HTTPS tab to review it.</p>
+      <div class="actions"><button id="monitor" hidden></button><button class="quiet" id="capture" disabled>Review and save a PDF</button></div>
+      <p id="notice" role="status"></p>
+    </section>
+    <section class="group"><h2>Potential print risks</h2><p id="monitor-state"></p><div id="risks"></div><p id="native"></p></section>
+    <section class="group"><div class="row"><h2>Recent PDF audits</h2><button class="text" id="refresh">Refresh</button></div><div id="audits"></div></section>
+    <details class="group" id="preferences">
+      <summary>Monitoring and privacy</summary>
+      <p>Automatic scanning stores site and risk metadata locally. Full snapshots are sent only after you review and approve them.</p>
+      <label class="check"><input id="enabled" type="checkbox"> Enable monitoring on approved sites</label>
+      <h3>Approved sites</h3><ul id="sites" class="clean"></ul>
+      <form id="retention" class="stack">
+        <label>Keep history for (days)<input id="days" type="number" min="1" max="90" required></label>
+        <label>Maximum entries<input id="limit" type="number" min="10" max="300" required></label>
+        <button class="quiet">Save preferences</button>
+      </form>
+      <h3>Local app connection</h3>
+      <p>Start the app with this Chrome extension ID and enter the pairing key printed in its terminal.</p>
+      <code id="extension-id"></code>
+      <form id="pair" class="stack">
+        <label>Local port<input id="port" type="number" min="1025" max="65535" required value="8040"></label>
+        <label>Session pairing key<input id="key" type="password" autocomplete="off" required></label>
+        <button>Pair local app</button><button type="button" class="quiet" id="disconnect" hidden>Disconnect local app</button>
+      </form>
+      <p id="connection"></p>
+    </details>
+  </main>
+  <script type="module" src="assistant.js"></script>
+</body>
+</html>
