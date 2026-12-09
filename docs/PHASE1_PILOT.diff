@@ -1,0 +1,31 @@
+--- original-archive/pilot.py
++++ local-working-copy/pilot.py
+@@ -1,10 +1,14 @@
+ """PaperProof phase 1: controlled, offline Chromium PDF integrity experiment."""
+ import csv, json, re, shutil, unicodedata, hashlib, sys
+ from pathlib import Path
++from importlib import import_module
+ from importlib.metadata import version
+ from collections import Counter
+-from playwright.sync_api import sync_playwright
+-import fitz
++from playwright.sync_api import sync_playwright  # type: ignore[import-not-found]
++try:
++    fitz = import_module('fitz')
++except ImportError:  # Older/newer packaging varies by PyMuPDF release.
++    fitz = import_module('pymupdf')
+ 
+ ROOT = Path(__file__).resolve().parent
+ OUT = ROOT / 'results'
+@@ -74,7 +78,10 @@
+     with sync_playwright() as p:
+         browser=launch(p); browser_version=browser.version
+         for case in cases:
+-            name=case['name']; (FIX/f'{name}.html').write_text(case['html'],encoding='utf8')
++            name=case['name']
++            html=case['html']
++            assert isinstance(html,str)
++            (FIX/f'{name}.html').write_text(html,encoding='utf8')
+             for cfg in CONFIGS:
+                 page=browser.new_page(viewport={'width':1280,'height':720})
+                 # Every candidate starts with fresh state. No external resource fetching.

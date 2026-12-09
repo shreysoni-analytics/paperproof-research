@@ -1,0 +1,14 @@
+# Security policy
+
+PaperProof is a single-user Windows research application intended for loopback use. The API has no authentication or multi-tenant isolation. Keep it off shared machines, reverse proxies, public interfaces, and unattended services. Local job files contain your submitted content and reports. Move retained jobs only after stopping the server, or point `PAPERPROOF_DATA` to a dedicated directory before starting it.
+
+## Live input controls
+
+- URL capture permits HTTPS on port 443 with verified TLS, without credentials or proxies. The adapter checks every resolved address and every redirect hop. It rejects nonpublic and special-use addresses and known IPv6 translation ranges, connects to the vetted numeric address, and retains the original name for TLS validation. Subresources are same-host and bounded. The host network still controls routing. For stronger separation use an egress firewall and a dedicated account.
+- ZIP entries are read in memory. The importer checks path components, duplicate names, link types, encryption, size, count and compression ratio. The app caps JSON request size, queue depth, source complexity, PDF size and pages, per-job duration and local storage. Existing PDF audits also cap object count, page dimensions, extracted text and pixel area. Disk cleanup is manual.
+- Uploaded and captured documents run with scripts disabled. Replay restricts network routing, service workers, form submission, frame navigation and downloads. Live rendering uses locally installed Chrome with its sandbox enabled and rejects versions below the release floor. Keep Chrome on its current stable update channel. PaperProof’s input restrictions do not remove risks in browser, native PDF or font parsers. The historical Chromium is separate and should run offline on trusted fixtures only. [Chrome security releases](https://chromereleases.googleblog.com/2026/12/)
+- The unpacked extension uses `activeTab` and `scripting` to read visible content after an explicit user action. Its inert HTML preserves allowlisted semantics and omits active fields, credential state and site scripts. Review the captured text and URLs before saving. The uploaded PDF persists byte-for-byte and may itself contain sensitive content or embedded actions when opened in an external viewer. [Extension privacy and review](application/extension/PRIVACY.md)
+
+## Reporting a vulnerability
+
+Use GitHub’s private vulnerability report once the maintainers have enabled it. Until that channel is available, contact a maintainer privately through an established channel. Provide the affected revision, runtime versions, a minimal benign demonstration where possible, and impact. Share sensitive source documents or diagnostic logs only through an agreed private channel. Never put tokens, personal data, internal URLs, or confidential PDFs in public issues.

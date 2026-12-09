@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.npm-cache/
+dist/
+browsers/
+local-data/
+.reproduction/
+.env
+.env.*
+*.log

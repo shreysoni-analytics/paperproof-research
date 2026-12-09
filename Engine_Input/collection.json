@@ -1,0 +1,695 @@
+{
+  "schema": "paperproof.source-collection.v1",
+  "cases": [
+    {
+      "id": "p03",
+      "kind": "public_snapshot",
+      "url": "https://www.federalreserve.gov/faqs/money_12845.htm",
+      "resources": [
+        {
+          "url": "https://www.federalreserve.gov/faqs/money_12845.htm",
+          "path": "assets/p03-c6884b51248021cbdb65.html",
+          "mime": "text/html",
+          "sha256": "c6884b51248021cbdb65debc41bca6a33a025edc70cac2961083e3ab3ef0ec45"
+        },
+        {
+          "url": "https://www.federalreserve.gov/css/bootstrap.css",
+          "path": "assets/p03-5a2c7b39a7e8b2e9a6dd.css",
+          "mime": "text/css",
+          "sha256": "5a2c7b39a7e8b2e9a6dd1f6a616e8862a4c3b8bf81127e499401b6616e271474"
+        },
+        {
+          "url": "https://www.federalreserve.gov/css/bluesteel-theme.css",
+          "path": "assets/p03-329cb90afeb31034a95a.css",
+          "mime": "text/css",
+          "sha256": "329cb90afeb31034a95a809bafd22de89ca32ed73f45e865f1b62e5b905cba9e"
+        },
+        {
+          "url": "https://www.federalreserve.gov/assets/main.css",
+          "path": "assets/p03-a25208b078bc43d1d42d.css",
+          "mime": "text/css",
+          "sha256": "a25208b078bc43d1d42d8b013149b5e16405885a80723c563bd8c0a48e450696"
+        },
+        {
+          "url": "https://www.federalreserve.gov/css/icons.data.svg.css",
+          "path": "assets/p03-058be4448c52a72a3fd3.css",
+          "mime": "text/css",
+          "sha256": "058be4448c52a72a3fd3357441ad778507fa35dfd3926b2e0d1815a2f37eba30"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/USAGov%402x.png",
+          "path": "assets/p03-4dfaeb502824b849c5b4.png",
+          "mime": "image/png",
+          "sha256": "4dfaeb502824b849c5b4e881646182bcde5031c7697ca302f03838bf8358ccaf"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/OpenGov%402x.png",
+          "path": "assets/p03-8bb5fcbf72a2edb254d3.png",
+          "mime": "image/png",
+          "sha256": "8bb5fcbf72a2edb254d3bb2ad153251370b44103da05145e63ba4fad82250ba7"
+        },
+        {
+          "url": "https://www.federalreserve.gov/imgs/eccles-main-2000px.png",
+          "path": "assets/p03-6ddd1d8a355ff008ced1.png",
+          "mime": "image/png",
+          "sha256": "6ddd1d8a355ff008ced1f25692334a8e7638498c705fa7b13d7b8964af020445"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon-fed-gears.png",
+          "path": "assets/p03-2a2711e93f5758bd4928.png",
+          "mime": "image/png",
+          "sha256": "2a2711e93f5758bd4928bb27d40b8d939ba54e1d422bd423ce99c2ab2de800e3"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon-files.png",
+          "path": "assets/p03-8fa8c4b1376d391b9d46.png",
+          "mime": "image/png",
+          "sha256": "8fa8c4b1376d391b9d4698037c956b8b9c63b851304450e14bea1f868dd27d8d"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon-teal-files.png",
+          "path": "assets/p03-eb8578ea9f1dd5245e6d.png",
+          "mime": "image/png",
+          "sha256": "eb8578ea9f1dd5245e6df97ded6b6580d1d4a27771f944d51a2d0c43aa03aa2c"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/instagram.png",
+          "path": "assets/p03-76795ada7888dfd83b27.png",
+          "mime": "image/png",
+          "sha256": "76795ada7888dfd83b2773ddce9b901fbbc15f4e0478733c16e5dacc4d78735c"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon-bell.png",
+          "path": "assets/p03-20f7a225d762c3f45c52.png",
+          "mime": "image/png",
+          "sha256": "20f7a225d762c3f45c528aa4fd07b807b491ab00e2a5008faf7d8f9ef96e7e84"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon-calendar.png",
+          "path": "assets/p03-628227a915d2fbff291e.png",
+          "mime": "image/png",
+          "sha256": "628227a915d2fbff291e596af24d7cf2fb76b840dcc1d066f72ee717ed0b9b6c"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/icon--transparent-more-info.png",
+          "path": "assets/p03-57be3a0dc7bfbd77a1df.png",
+          "mime": "image/png",
+          "sha256": "57be3a0dc7bfbd77a1df4a14bdd69f95c0da467c2ef9a3e633f00c01bf0e0637"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/fr-consumer-help.png",
+          "path": "assets/p03-09e1177e220b6058ac15.png",
+          "mime": "image/png",
+          "sha256": "09e1177e220b6058ac15b8e988fb553f80686ad026f0799312f5fb3ee05d0776"
+        },
+        {
+          "url": "https://www.federalreserve.gov/images/us-currency-education-program.png",
+          "path": "assets/p03-0e516e73a9fce0eaa448.png",
+          "mime": "image/png",
+          "sha256": "0e516e73a9fce0eaa4480f2794b3a1a4b44b685d8e026d4c8b80fbe8e69370e9"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "synthetic",
+      "url": "https://source.example/s09/",
+      "resources": [
+        {
+          "url": "https://source.example/s09/",
+          "path": "assets/s09.html",
+          "mime": "text/html",
+          "sha256": "bd111d6d19dedd9892c8a704f712511234e24739f0d6a2868f50b2401cb90b9a"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "synthetic",
+      "url": "https://source.example/s04/",
+      "resources": [
+        {
+          "url": "https://source.example/s04/",
+          "path": "assets/s04.html",
+          "mime": "text/html",
+          "sha256": "f03652abf24dd33ade3ee2db972581668f28cac2518b17399bc8378556731fa8"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "kind": "public_snapshot",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+      "resources": [
+        {
+          "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+          "path": "assets/p05-d3d1742e08fdb3e87acf.html",
+          "mime": "text/html",
+          "sha256": "d3d1742e08fdb3e87acf7ece67e914fcad143720ca30f345ed884aed7db84940"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/css/css_FPFHQJAhSKyzQ4CTrHZyprFu4kW6eXzQe1Tu75mEdDI.css?delta=0&language=en&theme=nist_www&include=eJxlkFGOwyAMRC-EwpGQAZe4BYyw2bS3X5q0u6n6Y80b2ZqRYSg7qGHlLhZOYDyEm5us3OxJOwpcTeCONvbRIC9whfuHEQkyJ4NVSR8Oi8doAzSleYh3zVRv79UXmkqiNmX2kA9dIFW6UNjJNUjoLojxWcR-W8eWrlhwduTsobvC0UYS8BndX4bbtu2cs3Oh0FlI0TTokDq0Vd4F_51l1DZ8JlkxGnmIYpl_ETQ_hJvYfS4zdGT8BTeWhcs",
+          "path": "assets/p05-4ba7006e59989cc93961.css",
+          "mime": "text/css",
+          "sha256": "4ba7006e59989cc939619360bb94b944ae8ec467fac21bc3f5e31d3b35e2c24b"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/css/css_T0SlgmQQyQ-vYHeRyraLYfcTs8-mafFnAtPfxXtITcg.css?delta=1&language=en&theme=nist_www&include=eJxlkFGOwyAMRC-EwpGQAZe4BYyw2bS3X5q0u6n6Y80b2ZqRYSg7qGHlLhZOYDyEm5us3OxJOwpcTeCONvbRIC9whfuHEQkyJ4NVSR8Oi8doAzSleYh3zVRv79UXmkqiNmX2kA9dIFW6UNjJNUjoLojxWcR-W8eWrlhwduTsobvC0UYS8BndX4bbtu2cs3Oh0FlI0TTokDq0Vd4F_51l1DZ8JlkxGnmIYpl_ETQ_hJvYfS4zdGT8BTeWhcs",
+          "path": "assets/p05-e12a40f1ee811d8774ca.css",
+          "mime": "text/css",
+          "sha256": "e12a40f1ee811d8774ca7606e5b33dfd5785c4150f4c0b898ba9aa77c50a3ae7"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/css/css_vQVQOCzlHNJw5iDYhSbpxZypfDLxB6HxoLMZ9gJ5D5g.css?delta=2&language=en&theme=nist_www&include=eJxlkFGOwyAMRC-EwpGQAZe4BYyw2bS3X5q0u6n6Y80b2ZqRYSg7qGHlLhZOYDyEm5us3OxJOwpcTeCONvbRIC9whfuHEQkyJ4NVSR8Oi8doAzSleYh3zVRv79UXmkqiNmX2kA9dIFW6UNjJNUjoLojxWcR-W8eWrlhwduTsobvC0UYS8BndX4bbtu2cs3Oh0FlI0TTokDq0Vd4F_51l1DZ8JlkxGnmIYpl_ETQ_hJvYfS4zdGT8BTeWhcs",
+          "path": "assets/p05-92e201fabc44bd4cbe0f.css",
+          "mime": "text/css",
+          "sha256": "92e201fabc44bd4cbe0f1548ff853a15e7ccb6999f9f6356e6ff2654b8c2236a"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/css/css_I9OAq-589_xOysjV9Q7mPuCzkfKg1ZCoQvvy5_wV2nA.css?delta=3&language=en&theme=nist_www&include=eJxlkFGOwyAMRC-EwpGQAZe4BYyw2bS3X5q0u6n6Y80b2ZqRYSg7qGHlLhZOYDyEm5us3OxJOwpcTeCONvbRIC9whfuHEQkyJ4NVSR8Oi8doAzSleYh3zVRv79UXmkqiNmX2kA9dIFW6UNjJNUjoLojxWcR-W8eWrlhwduTsobvC0UYS8BndX4bbtu2cs3Oh0FlI0TTokDq0Vd4F_51l1DZ8JlkxGnmIYpl_ETQ_hJvYfS4zdGT8BTeWhcs",
+          "path": "assets/p05-a5670c3d577f5fe4e668.css",
+          "mime": "text/css",
+          "sha256": "a5670c3d577f5fe4e6688ef3ff49fec4145ee899518e51ccb95182c703412366"
+        },
+        {
+          "url": "https://www.nist.gov/libraries/nist-component-library/dist/img/us_flag_small.png",
+          "path": "assets/p05-5dcdf93abaf205e8a6cc.png",
+          "mime": "image/png",
+          "sha256": "5dcdf93abaf205e8a6cc8dea43c4f493fbc75cd7facb2e3e302a85ef6cf9274d"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/styles/960_x_960_limit/public/images/2023/09/20/SI%20Prefixes%20banner.png.webp?itok=SoU5sAu9",
+          "path": "assets/p05-982ab97d4744a54c983e.webp",
+          "mime": "image/webp",
+          "sha256": "982ab97d4744a54c983e259b66e6e862beb4353cee051130ea3544aa0f4c1911"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/styles/480_x_480_limit/public/images/2021/04/20/SI%20Illustration%20Colour%20Full_0.jpg.webp?itok=XWC6DgM7",
+          "path": "assets/p05-b7aef7e5d760f040a7e2.webp",
+          "mime": "image/webp",
+          "sha256": "b7aef7e5d760f040a7e2898a47904e99cb6e05c370339adb748bc6ca7267dbe4"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/styles/960_x_960_limit/public/images/2025/08/13/nist-si-writing-convention-basics.png.webp?itok=T8ST9ul1",
+          "path": "assets/p05-6aaf41a3e82532f8f70a.webp",
+          "mime": "image/webp",
+          "sha256": "6aaf41a3e82532f8f70a5c28db560687dca51fae246074f84dae0eb74225824b"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/styles/220_x_220_limit/public/images/2021/04/20/pixabay-speech-icon_0.png?itok=9m9Lp1XO",
+          "path": "assets/p05-8d04781e95fb8e999109.png",
+          "mime": "image/png",
+          "sha256": "8d04781e95fb8e999109649c9e65e7cdf49b43d32aff654f410e8e29e7c37f0e"
+        },
+        {
+          "url": "https://www.nist.gov/sites/default/files/styles/220_x_220_limit/public/images/2022/06/06/SI%20Measurement%20System%20Chart%20w%20Measurement%20League%20Superheroes%20June%202021.png?itok=chXtNu9J",
+          "path": "assets/p05-ef7fb24f21a1d885b3e0.png",
+          "mime": "image/png",
+          "sha256": "ef7fb24f21a1d885b3e02f98746286341baddfef503b0665817bcf1403d62f11"
+        },
+        {
+          "url": "https://www.nist.gov/themes/contrib/stable/images/core/throbber-active.gif",
+          "path": "assets/p05-062268e4f6a4adede833.gif",
+          "mime": "image/gif",
+          "sha256": "062268e4f6a4adede833476d862fe1dd4cf78f4d147737324922bc269f502a62"
+        },
+        {
+          "url": "https://www.nist.gov/themes/contrib/stable/images/core/loading-small.gif",
+          "path": "assets/p05-b8a9d1a6b4ef69cff6a6.gif",
+          "mime": "image/gif",
+          "sha256": "b8a9d1a6b4ef69cff6a610ed865393208b7ade94a5199517a7b8c2fb166beda6"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_444444_256x240.png",
+          "path": "assets/p05-42f3fd7ecbd1e18e5e9c.png",
+          "mime": "image/png",
+          "sha256": "42f3fd7ecbd1e18e5e9c5cbbc2ba9ce4d81a388258a81833d38819a1406ff48d"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_555555_256x240.png",
+          "path": "assets/p05-9dab1725ee38e87989a4.png",
+          "mime": "image/png",
+          "sha256": "9dab1725ee38e87989a48796505748157d0238ac72c25a072f5162aa61e2da06"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_ffffff_256x240.png",
+          "path": "assets/p05-6d81fc3fac3b17a25f4e.png",
+          "mime": "image/png",
+          "sha256": "6d81fc3fac3b17a25f4ef3eee1394642d38b1adba5c7442acef3b3c8b045cbe7"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_777620_256x240.png",
+          "path": "assets/p05-91e1ea5f253e72e2e940.png",
+          "mime": "image/png",
+          "sha256": "91e1ea5f253e72e2e9402cff2bb58fa98b5faa49f9ded999c760013b94ead7f8"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_cc0000_256x240.png",
+          "path": "assets/p05-6efc1db612130b63222e.png",
+          "mime": "image/png",
+          "sha256": "6efc1db612130b63222e0f6bf54d37392c3f2bdb2c10ba50f5d0f1e14d63af61"
+        },
+        {
+          "url": "https://www.nist.gov/core/assets/vendor/jquery.ui/themes/base/images/ui-icons_777777_256x240.png",
+          "path": "assets/p05-943d9bc18134619d3740.png",
+          "mime": "image/png",
+          "sha256": "943d9bc18134619d37406debd81636b63881363a019513c1d6e6cb13b5c5fb30"
+        },
+        {
+          "url": "https://www.nist.gov/modules/contrib/back_to_top/backtotop.png",
+          "path": "assets/p05-e2b21683f792c8af991d.png",
+          "mime": "image/png",
+          "sha256": "e2b21683f792c8af991d9cf09109eb927a93c13c39045d9e8f977bed620ca6a4"
+        },
+        {
+          "url": "https://www.nist.gov/modules/contrib/back_to_top/backtotop2x.png",
+          "path": "assets/p05-320dba7414cdfbdf031e.png",
+          "mime": "image/png",
+          "sha256": "320dba7414cdfbdf031e615b6f18d3de3a4dd86ac01147d3ff146db57783ec37"
+        },
+        {
+          "url": "https://www.nist.gov/modules/contrib/extlink/images/extlink_s.png",
+          "path": "assets/p05-00ddf2344a9d17d28e8e.png",
+          "mime": "image/png",
+          "sha256": "00ddf2344a9d17d28e8e3ed8754effd463235ad9a4d5ef6d78d1065cabfe7638"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "synthetic",
+      "url": "https://source.example/s03/",
+      "resources": [
+        {
+          "url": "https://source.example/s03/",
+          "path": "assets/s03.html",
+          "mime": "text/html",
+          "sha256": "cb561caafabafe8f4693b17e0466d4d5629c37a2207bb61134f4225970ef86af"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "synthetic",
+      "url": "https://source.example/s08/",
+      "resources": [
+        {
+          "url": "https://source.example/s08/",
+          "path": "assets/s08.html",
+          "mime": "text/html",
+          "sha256": "cdaf7a9d4df5897653a030aa12c3acb6b5cad118feeb483a2e4913990f706e87"
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "kind": "public_snapshot",
+      "url": "https://www.copyright.gov/newsnet/2024/1050.html",
+      "resources": [
+        {
+          "url": "https://www.copyright.gov/newsnet/2024/1050.html",
+          "path": "assets/p01-7c6e62f355fa82d249ad.html",
+          "mime": "text/html",
+          "sha256": "7c6e62f355fa82d249ade525b8500f849f02c19b3560b3967cad7ac4d7b5cd9c"
+        },
+        {
+          "url": "https://www.copyright.gov/css/styles.css",
+          "path": "assets/p01-b56bde6d2aede4119af6.css",
+          "mime": "text/css",
+          "sha256": "b56bde6d2aede4119af6387d5969ee5a238226aef7ef65635d8dade3b93488d4"
+        },
+        {
+          "url": "https://www.copyright.gov/img/cp-logo2.png",
+          "path": "assets/p01-37f36e5be759d83be738.png",
+          "mime": "image/png",
+          "sha256": "37f36e5be759d83be738c72a037c3e10096fd5e21c35225ba16a48fae7061a95"
+        },
+        {
+          "url": "https://www.copyright.gov/img/RSS.png",
+          "path": "assets/p01-fb20b00ed863190ae57c.png",
+          "mime": "image/png",
+          "sha256": "fb20b00ed863190ae57cfebf7f43db39a60d201f4cb50250f439b78ad8f61f1a"
+        },
+        {
+          "url": "https://www.copyright.gov/img/x-logo.png",
+          "path": "assets/p01-432bdd47255b48366843.png",
+          "mime": "image/png",
+          "sha256": "432bdd47255b48366843ec21d209e774f93b807e1fd0894fc983aad0dc7bd03b"
+        },
+        {
+          "url": "https://www.copyright.gov/img/YouTube.png",
+          "path": "assets/p01-ad60a983d497aad77961.png",
+          "mime": "image/png",
+          "sha256": "ad60a983d497aad77961ba0e45389e2c8cf579aa1fe50e1280f2e3c7b3115908"
+        },
+        {
+          "url": "https://www.copyright.gov/img/LI-In-Bug.png",
+          "path": "assets/p01-505d9bb175b312801cfa.png",
+          "mime": "image/png",
+          "sha256": "505d9bb175b312801cfa2a45605e2afe7c23f89586c5f2df478f7b584dd6e24d"
+        },
+        {
+          "url": "https://www.copyright.gov/img/chevron-arrow-down.png",
+          "path": "assets/p01-37432a1b7f32fb4a295c.png",
+          "mime": "image/png",
+          "sha256": "37432a1b7f32fb4a295cb999104beeccd8f3ff916397a7ed295a77076e48f4cd"
+        },
+        {
+          "url": "https://www.copyright.gov/img/chevron-arrow-down-white.png",
+          "path": "assets/p01-8c05e0fbf7e8b16755eb.png",
+          "mime": "image/png",
+          "sha256": "8c05e0fbf7e8b16755eb362463859a3998ca235cc208b5e03a22a2d0b84c50b4"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "kind": "public_snapshot",
+      "url": "https://www.copyright.gov/title37/202/37cfr202-1.html",
+      "resources": [
+        {
+          "url": "https://www.copyright.gov/title37/202/37cfr202-1.html",
+          "path": "assets/p02-1a64bd33a813c57ec312.html",
+          "mime": "text/html",
+          "sha256": "1a64bd33a813c57ec312fd393061721b62ad9a5d701f1fe39d8681008232ce03"
+        },
+        {
+          "url": "https://www.copyright.gov/css/font-awesome.min.css",
+          "path": "assets/p02-579a0dee642eb7341e1b.css",
+          "mime": "text/css",
+          "sha256": "579a0dee642eb7341e1b885543af3e5b34709109bb9f6e476eef873aae7d54ac"
+        },
+        {
+          "url": "https://www.copyright.gov/css/yamm.css",
+          "path": "assets/p02-de9047fd08ab6d49bbc5.css",
+          "mime": "text/css",
+          "sha256": "de9047fd08ab6d49bbc5413c3192424bf37c517d48c66e040387f3cf9522cba3"
+        },
+        {
+          "url": "https://www.copyright.gov/css/redesign.css",
+          "path": "assets/p02-8fef5d4565f2785c2895.css",
+          "mime": "text/css",
+          "sha256": "8fef5d4565f2785c2895a3caa8c7c8777646461e5d3d67e53be53ccfb63c80e1"
+        },
+        {
+          "url": "https://www.copyright.gov/css/bootstrap.min.css",
+          "path": "assets/p02-3958080e3ded882dc8a2.css",
+          "mime": "text/css",
+          "sha256": "3958080e3ded882dc8a2251ef3d0e6d29e4845a1a2a840f4d850604aee5e175a"
+        },
+        {
+          "url": "https://www.copyright.gov/css/prettyPhoto.css",
+          "path": "assets/p02-e0f436827660fe007301.css",
+          "mime": "text/css",
+          "sha256": "e0f436827660fe007301c38c9a14055c19a03963b04838f2e45e5a7a1bb2e5d9"
+        },
+        {
+          "url": "https://www.copyright.gov/css/style.css",
+          "path": "assets/p02-5944c8fd27c449dca1f6.css",
+          "mime": "text/css",
+          "sha256": "5944c8fd27c449dca1f6365d3364b218fccc767afcf6adba8eb857355d4277af"
+        },
+        {
+          "url": "https://www.copyright.gov/css/green.css",
+          "path": "assets/p02-004b8eab953ded861510.css",
+          "mime": "text/css",
+          "sha256": "004b8eab953ded861510c48ca92eca1ecdb147f663d5c8cc8da64a1398148f22"
+        },
+        {
+          "url": "https://www.copyright.gov/css/bootstrap.vertical-tabs.min.css",
+          "path": "assets/p02-e271c6780a842e8b479b.css",
+          "mime": "text/css",
+          "sha256": "e271c6780a842e8b479b9df1a35698bb46fee691bb2cead93f70d9538b40be79"
+        },
+        {
+          "url": "https://www.copyright.gov/includes/cfr.css",
+          "path": "assets/p02-19ed063b7dafb0dfc5af.css",
+          "mime": "text/css",
+          "sha256": "19ed063b7dafb0dfc5afab4b00c1eb3b5a48ca9d160f54e3b4c9581f66094e4d"
+        },
+        {
+          "url": "https://www.copyright.gov/includes/cfr-print.css",
+          "path": "assets/p02-475c7a0d1aa6a578e562.css",
+          "mime": "text/css",
+          "sha256": "475c7a0d1aa6a578e56214c6719295dff9ecdd2eb32caec3e1cdb4fb1cfad669"
+        },
+        {
+          "url": "https://www.copyright.gov/img/cp-logo2.png",
+          "path": "assets/p02-37f36e5be759d83be738.png",
+          "mime": "image/png",
+          "sha256": "37f36e5be759d83be738c72a037c3e10096fd5e21c35225ba16a48fae7061a95"
+        },
+        {
+          "url": "https://www.copyright.gov/img/RSS.png",
+          "path": "assets/p02-fb20b00ed863190ae57c.png",
+          "mime": "image/png",
+          "sha256": "fb20b00ed863190ae57cfebf7f43db39a60d201f4cb50250f439b78ad8f61f1a"
+        },
+        {
+          "url": "https://www.copyright.gov/img/x-logo.png",
+          "path": "assets/p02-432bdd47255b48366843.png",
+          "mime": "image/png",
+          "sha256": "432bdd47255b48366843ec21d209e774f93b807e1fd0894fc983aad0dc7bd03b"
+        },
+        {
+          "url": "https://www.copyright.gov/img/YouTube.png",
+          "path": "assets/p02-ad60a983d497aad77961.png",
+          "mime": "image/png",
+          "sha256": "ad60a983d497aad77961ba0e45389e2c8cf579aa1fe50e1280f2e3c7b3115908"
+        },
+        {
+          "url": "https://www.copyright.gov/img/LI-In-Bug.png",
+          "path": "assets/p02-505d9bb175b312801cfa.png",
+          "mime": "image/png",
+          "sha256": "505d9bb175b312801cfa2a45605e2afe7c23f89586c5f2df478f7b584dd6e24d"
+        },
+        {
+          "url": "https://www.copyright.gov/fonts/fontawesome-webfont.woff2?v=4.3.0",
+          "path": "assets/p02-aadc3580d2b64ff5a7e6.woff2",
+          "mime": "font/woff2",
+          "sha256": "aadc3580d2b64ff5a7e6f1425587db4e8b033efcbf8f5c332ca52a5ed580c87c"
+        },
+        {
+          "url": "https://www.copyright.gov/fonts/fontawesome-webfont.woff?v=4.3.0",
+          "path": "assets/p02-e3870de89716b72cb61a.woff",
+          "mime": "font/woff",
+          "sha256": "e3870de89716b72cb61a4bba0e17c75783b361cdaba35ea96961c3070bd8ca18"
+        },
+        {
+          "url": "https://www.copyright.gov/img/chevron-arrow-down-white.png",
+          "path": "assets/p02-8c05e0fbf7e8b16755eb.png",
+          "mime": "image/png",
+          "sha256": "8c05e0fbf7e8b16755eb362463859a3998ca235cc208b5e03a22a2d0b84c50b4"
+        },
+        {
+          "url": "https://www.copyright.gov/img/chevron-arrow-down.png",
+          "path": "assets/p02-37432a1b7f32fb4a295c.png",
+          "mime": "image/png",
+          "sha256": "37432a1b7f32fb4a295cb999104beeccd8f3ff916397a7ed295a77076e48f4cd"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/sprite.png",
+          "path": "assets/p02-009ea272018963349c46.png",
+          "mime": "image/png",
+          "sha256": "009ea272018963349c464e648fc440cfbc0065c9d220dcd9e79fb12047e387a2"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/sprite_x.png",
+          "path": "assets/p02-cf8a95c98411826d030d.png",
+          "mime": "image/png",
+          "sha256": "cf8a95c98411826d030dee08daf6ec8caeabab42a29143ab3d8eb69fcd30add5"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/sprite_y.png",
+          "path": "assets/p02-7385cfef6ca7555144d6.png",
+          "mime": "image/png",
+          "sha256": "7385cfef6ca7555144d6e75b17a3805b8c46d6663d06b7b4692327b92251fcac"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/sprite_next.png",
+          "path": "assets/p02-75b7bb1e52ae9d0a7ee3.png",
+          "mime": "image/png",
+          "sha256": "75b7bb1e52ae9d0a7ee3647e3c840aa5b89135b6125badb2d55280504488072a"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/sprite_prev.png",
+          "path": "assets/p02-0bab08fa3983682b543c.png",
+          "mime": "image/png",
+          "sha256": "0bab08fa3983682b543c484a6a891d0ed725f83ff3e81efa42a198546c4daea2"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/default_thumb.png",
+          "path": "assets/p02-82ddbf7fd3fd6b045fc6.png",
+          "mime": "image/png",
+          "sha256": "82ddbf7fd3fd6b045fc6667a94a3dad1301a1b7572bc9c8003b9df22d46fb2ba"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/default/loader.gif",
+          "path": "assets/p02-255f2566cd540a486b95.gif",
+          "mime": "image/gif",
+          "sha256": "255f2566cd540a486b952938766fe509402c88f306cb501345131d86ad3ef978"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/light_rounded/sprite.png",
+          "path": "assets/p02-fb578ff5ab573efe22a8.png",
+          "mime": "image/png",
+          "sha256": "fb578ff5ab573efe22a87d63d027f7afee1fa949593b1ff2053b490bc845771a"
+        },
+        {
+          "url": "https://www.copyright.gov/img/prettyPhoto/light_rounded/btnNext.png",
+          "path": "assets/p02-f70f9ba6b6a11baceab4.png",
+          "mime": "image/png",
+          "sha256": "f70f9ba6b6a11baceab4d76131276c68a8381739f8528cd4577ed0aced90d9b7"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "synthetic",
+      "url": "https://source.example/s11/",
+      "resources": [
+        {
+          "url": "https://source.example/s11/",
+          "path": "assets/s11.html",
+          "mime": "text/html",
+          "sha256": "615eb3e89091e74b581c7d541a1e607bfb5a313d4bfaedc3a0fa64002937da10"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "kind": "public_snapshot",
+      "url": "https://www.rfc-editor.org/rfc/rfc20.html",
+      "resources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc20.html",
+          "path": "assets/p04-cc3b46923e013deef0d5.html",
+          "mime": "text/html",
+          "sha256": "cc3b46923e013deef0d5d6facace44960d4bc64ddcdad88ba46a0175fa724b9d"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "synthetic",
+      "url": "https://source.example/s02/",
+      "resources": [
+        {
+          "url": "https://source.example/s02/",
+          "path": "assets/s02.html",
+          "mime": "text/html",
+          "sha256": "099337b939a621f6dcac244dcfb26f866ae013e55a82cc57d6184e0272305bde"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "synthetic",
+      "url": "https://source.example/s06/",
+      "resources": [
+        {
+          "url": "https://source.example/s06/",
+          "path": "assets/s06.html",
+          "mime": "text/html",
+          "sha256": "42e84e2b455fe3a4a00930441daec865e99f6c689407b42f2530053dc03db26a"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "synthetic",
+      "url": "https://source.example/s05/",
+      "resources": [
+        {
+          "url": "https://source.example/s05/",
+          "path": "assets/s05.html",
+          "mime": "text/html",
+          "sha256": "acf10eb164f3930b4b739f49a77da85525ef430ed570799b5cc51a0f323088f9"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "kind": "public_snapshot",
+      "url": "https://www.archives.gov/founding-docs/declaration-transcript",
+      "resources": [
+        {
+          "url": "https://www.archives.gov/founding-docs/declaration-transcript",
+          "path": "assets/p06-928ce4f6cbebdab807c4.html",
+          "mime": "text/html",
+          "sha256": "928ce4f6cbebdab807c48c064a8ae73760116a4fa7511ae878857b98adaf95a8"
+        },
+        {
+          "url": "https://www.archives.gov/sites/all/themes/nara/images/nara-print-logo.jpg",
+          "path": "assets/p06-a70df2baca0aaba0e82a.jpg",
+          "mime": "image/jpeg",
+          "sha256": "a70df2baca0aaba0e82a040ce0774a1a4fa401642c333077dd5a95110a72ea91"
+        },
+        {
+          "url": "https://www.archives.gov/files/founding-docs/declaration-of-independence-front-630.jpg",
+          "path": "assets/p06-31fc8e13801d5aedcc82.jpg",
+          "mime": "image/jpeg",
+          "sha256": "31fc8e13801d5aedcc825dc3360f517f72845f1cc9351093e9bd93755dd15cc4"
+        },
+        {
+          "url": "https://www.archives.gov/files/founding-docs/shoppingbagbillofrights.png",
+          "path": "assets/p06-c731e7fae2cd781d33ac.png",
+          "mime": "image/png",
+          "sha256": "c731e7fae2cd781d33ac382779e5cb9f6ddcbf1deea8d28581690c607712b316"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "synthetic",
+      "url": "https://source.example/s07/",
+      "resources": [
+        {
+          "url": "https://source.example/s07/",
+          "path": "assets/s07.html",
+          "mime": "text/html",
+          "sha256": "884aae9890c18cc522af39140ea334b17a1422cf3696317c10ffd51320fea31f"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "synthetic",
+      "url": "https://source.example/s10/",
+      "resources": [
+        {
+          "url": "https://source.example/s10/",
+          "path": "assets/s10.html",
+          "mime": "text/html",
+          "sha256": "9622ef5bd2056597765b39ff920a86029cfe949e60c58263c4b379aaf6dfabed"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "kind": "synthetic",
+      "url": "https://source.example/s01/",
+      "resources": [
+        {
+          "url": "https://source.example/s01/",
+          "path": "assets/s01.html",
+          "mime": "text/html",
+          "sha256": "c94a91a3b00017137c5740b6afdd9b14a5f91afc9877bfc02891f9994e493f62"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "synthetic",
+      "url": "https://source.example/s12/",
+      "resources": [
+        {
+          "url": "https://source.example/s12/",
+          "path": "assets/s12.html",
+          "mime": "text/html",
+          "sha256": "5fc6df48603e6e6438ff0e2bfc4ce6e6d9973683c74acf7999fc15f9d4e50c49"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-only snapshot collection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "cases"],
+  "properties": {
+    "schema": {"const": "paperproof.source-collection.v1"},
+    "cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "url", "resources"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"},
+          "kind": {"enum": ["synthetic", "public_snapshot"]},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "resources": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["url", "path", "mime", "sha256"],
+              "properties": {
+                "url": {"type": "string", "pattern": "^https?://"},
+                "path": {"type": "string", "pattern": "^assets/[A-Za-z0-9_./-]+$"},
+                "mime": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

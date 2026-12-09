@@ -1,0 +1,98 @@
+{
+  "scope": "Phase 3D exploratory evaluation, immutable frozen inputs and derived deliverables",
+  "prediction_digest": "e6b4aa9ead62ba92c67acac718f5ca2171a07f643e9c792742abdf6511062fc9",
+  "verified_input_manifest_receipts": [
+    {
+      "files": 95,
+      "path": "Final Evaluation/Restricted_Labels/SOURCE_SHA256SUMS.txt",
+      "sha256": "342920e46110920fbc72cb1332b84272212eb773dcbd610668b9c6f429ded2b1"
+    },
+    {
+      "files": 22,
+      "path": "Final Evaluation/Restricted_Labels/SOURCE_ANNOTATIONS_SHA256SUMS.txt",
+      "sha256": "c75619d88e452c38562102336bff164a412a437be60e3c840be394ba2dd44772"
+    },
+    {
+      "files": 121,
+      "path": "Final Evaluation/Restricted_Labels/RESTRICTED_SHA256SUMS.txt",
+      "sha256": "251e4edabd5a79e7d0bfae4ab5f4dff6cf54b82f368513530b1304ecdee92b04"
+    },
+    {
+      "files": 56,
+      "path": "Final Evaluation/Blinded_Adjudication/ADJUDICATION_SHA256SUMS.txt",
+      "sha256": "2eb7af20553bd10ed69e8461aece88711e9a6d73802118b02092488f9e479434"
+    },
+    {
+      "files": 233,
+      "path": "phase3b/reviewer-output/ARTIFACT_SHA256SUMS",
+      "sha256": "6c505fe5e15e4e7f5b787caa51f414b1ba7627d943671945a1fe9a5c4fae1af2"
+    },
+    {
+      "files": 3,
+      "path": "phase3a/evaluation/EVALUATOR_SHA256SUMS",
+      "sha256": "58689d02f6cac489d1f6f1440cab51e8af99de229f5a863e4df458c461da57e1"
+    }
+  ],
+  "source_anchors": {
+    "Engine_Input/collection.json": "4f9939741bc6d048aa06477dbdba062ede0aa93b8800b499372a27d6166db7ed",
+    "phase2/RESEARCH_PROTOCOL.md": "1641522d49cf02694a048c34d90e790940a4f3f29dac14106400f3aeb3686fa3",
+    "phase3a/execution/ENGINE_SHA256SUMS": "f2cecba1dec119845216a8bf176f32df4b557589ac6d5f62a6f7692f3853916a",
+    "phase3a/evaluation/EVALUATOR_SHA256SUMS": "58689d02f6cac489d1f6f1440cab51e8af99de229f5a863e4df458c461da57e1",
+    "phase3b/sealed-run/PREDICTION_SEAL.json": "a6700019cac8f697581d0d448b4fac333f8975c1ddc36a28230370dc8d27cbc1",
+    "phase3b/private-custody/ARM_MAPPING.json": "7c7e5244b5cb914410104fe15b1ef97652704565634ded6635c6b94caf4fa662",
+    "phase3b/private-custody/HANDOFF_RECEIPT.json": "3e6b6d4e7c9da9fdf54e2de7491c12a6aa8d4c039ed1f83befe0dd6f29bd8103",
+    "phase3b/reviewer-output/ARTIFACT_SHA256SUMS": "6c505fe5e15e4e7f5b787caa51f414b1ba7627d943671945a1fe9a5c4fae1af2",
+    "phase3b/reviewer-output/PACKET.json": "554b430b5c2555bae2ea707bcbd1f45fb99c54150f60741cca5fb0233ca2453a",
+    "phase3b/paperproof-phase3b-reviewer-output.zip": "a5bb26a5b46e33482b91272611c7fb6403c4acdcca069b8aa7b2c062c88aceb4",
+    "phase3b/execution-resources.json": "a644da211321fcbc9250dbb95f00a5622be069461f22dcb469f77c29a1f8a150",
+    "phase3b/per-document-arms.csv": "c691505d79420ff884d0f2a7ee1f0165877d5e22884d30947eb6ab64344bb7e5",
+    "Final Evaluation/Blinded_Adjudication/ADJUDICATION_SHA256SUMS.txt": "2eb7af20553bd10ed69e8461aece88711e9a6d73802118b02092488f9e479434",
+    "Final Evaluation/Blinded_Adjudication/ADJUDICATION_RECEIPT.json": "66fd51518f2433ff663d8b81353fcc541d4ae41994bf8fc98baef6b789fbed73",
+    "Final Evaluation/Blinded_Adjudication/MASKED_ANNOTATIONS.json": "897641393869886148bcdf7c381acbe0be54c816efeebcd1807350ac0c3434b3",
+    "Final Evaluation/Blinded_Adjudication/FROZEN_UNIT_OBSERVATIONS.json": "c002585d7112ef8fc16bfb9010fd50573e3833a6671c4c37a2b2c988ee13bbe6",
+    "Final Evaluation/Restricted_Labels/SOURCE_SHA256SUMS.txt": "342920e46110920fbc72cb1332b84272212eb773dcbd610668b9c6f429ded2b1",
+    "Final Evaluation/Restricted_Labels/SOURCE_ANNOTATIONS_SHA256SUMS.txt": "c75619d88e452c38562102336bff164a412a437be60e3c840be394ba2dd44772",
+    "Final Evaluation/Restricted_Labels/RESTRICTED_SHA256SUMS.txt": "251e4edabd5a79e7d0bfae4ab5f4dff6cf54b82f368513530b1304ecdee92b04",
+    "Final Evaluation/Restricted_Labels/source-annotations.json": "f2f592fa0b6fe3abdd5c4083fe910b4ca2a5483349e1e739113b6fa5a269eccf",
+    "Final Evaluation/Restricted_Labels/baseline-judgments.json": "46ed6c5d57c87e6ceebc40e00e1e4f4eb7f76589715526413933c4e525ba8040"
+  },
+  "derived_outputs_relative_to_phase3d": {
+    "ACCEPTANCE_CRITERIA.md": "06d5bb99dfbad5f537b680b1531e625587aa07dd38ddf9ade763d2b503c6d4ba",
+    "ADAPTIVE_INTERVENTION_ANALYSIS.md": "593277bfb1e022b8f8482f9afe3d0496330c5bb948fe6e6d9dcaab32a0a16e2d",
+    "ANALYSIS_RESULTS.json": "a962685cefcf5308b54b328ec97d90981ae734415a7506cdbea5d2de669a6828",
+    "evaluate.py": "c3d13675bd44d4c8b3985d103c9ddab815bc6f8669d9f6808b22b111daa7a13a",
+    "EXPERIMENTAL_LIMITATIONS.md": "c2bda4e89e968a1a13bf277d5fd43eb34dc3e43552fc808c3b54a9f10a97a954",
+    "FAILURE_CASES.md": "ab6d5fe4df8d4745cfe8181963973df312adb8395cd5170893275c38f81e11f3",
+    "figures/01-exploratory-outcomes.pdf": "4c36c3d9e3442d5e4fc27a0ea4908a9251dab698c4000e09ef3f32afa9313008",
+    "figures/01-exploratory-outcomes.png": "a628aba270371e961ae3e3ea87e6afb953fec9220fe906bb81bfba3370b62bb1",
+    "figures/02-paired-tradeoff.pdf": "7175c06f7e464c33adf5c31a840720238367309316f053e50ea6c87ff8f20f72",
+    "figures/02-paired-tradeoff.png": "2beafc3e8c0f52acd8c888151f472e3cf13bca833a6702072f0b15728ee92993",
+    "figures/03-s07-disclosure.png": "0e0f44561eda393170f94156eeb9a13bd8c8f9451ac400a8c3f5d2343a192d76",
+    "figures/04-p02-citation.png": "a36b8ad79f42b1c26ccd86d6393a773409dbd94ff6c83749b2cbf17bcd2ce902",
+    "figures/05-s09-counter.png": "6608bd899a934177f6862d4b3ac7720a8fce410eb24f10344a0b1cbf5e820f84",
+    "figures/06-s10-overlay.png": "f95d0fb3fc75135c067a64701cce64da32549d6539e5e8cb4df1de36bfb658bb",
+    "figures/07-s11-timing.png": "ae513a85135e5f041b3c17be25203211abbcfbec42a6f295ac08e783cffa2133",
+    "figures/EVIDENCE_SOURCES.json": "e7008ad16feca6a40d0d38be98b7a13eb890c07ceccdb526ea4f78dc94018026",
+    "figures/source_crops/p02-adaptive.png": "7df9e6e421acb9ee75d1a1acde539168ddbfb4f0ec870a1a595889c71618f7f5",
+    "figures/source_crops/p02-blanket.png": "3c2ba4218b488dbc6d8c96815261f81977d6f8a55ba81526b60af6beaa29be79",
+    "figures/source_crops/p02-default.png": "7df9e6e421acb9ee75d1a1acde539168ddbfb4f0ec870a1a595889c71618f7f5",
+    "figures/source_crops/s07-adaptive.png": "0edbd38ad08f2b7fce8a273f3dacfd9a2d502bca97ba470cc148b23b13565978",
+    "figures/source_crops/s07-default.png": "f7551860c405e1b4f4531c0110c8c93769b921455776334f8ca75fc479e3f83a",
+    "figures/source_crops/s09-adaptive.png": "b3bab96450005ce37202954629a60b023d9f65e00d0b69d798667ad6ddfcfb6d",
+    "figures/source_crops/s09-blanket.png": "3abbcf3d733ff347b3e1839623c6a3b413517d155237542fefc0b5cc3d981e90",
+    "figures/source_crops/s09-default.png": "9f081ee42fd83dc1ef1e0e9f3a9da01c2ca59f9695a90eaae954f68c5a8bcccc",
+    "figures/source_crops/s10-adaptive.png": "953063f907a0cbdea36a2e74b68f0911525449c46d7a1f4d57b4be67d46425d8",
+    "figures/source_crops/s10-blanket.png": "82bc496e22f5ab1b4530df8b3ca77e0f3c1e771a49a511398ffc9c2be8238dcf",
+    "figures/source_crops/s10-default.png": "953063f907a0cbdea36a2e74b68f0911525449c46d7a1f4d57b4be67d46425d8",
+    "figures/source_crops/s11-adaptive.png": "8dc5452f81583e734c6ec5ea29d3184a278b5616708a0d3875e3b289bd50a6d1",
+    "figures/source_crops/s11-blanket.png": "0de6312434b364cba62e706b458d4a67093af942bf643a9f73fdadd6d2885181",
+    "figures/source_crops/s11-default.png": "7b796a1d526936fc7451fffd21c1d91b14b2f945ca6c6002ea7a42827e687a8a",
+    "FINAL_EXPERIMENTAL_REPORT.md": "5816fbd1dd600c3645a28a9a2887ce532dbc19eac75909aee1a5fe7a82878fbd",
+    "FINAL_METRICS.csv": "49a4b33c3df116a94e623417cc9f5e73864b25c837fd1ca0da7634833bce89d6",
+    "INTEGRITY_CHECKS.json": "8a193ab5c3c83a374f5b1e5f887d5a56dfa043edcc7c5ea534474e0932d54d92",
+    "PER_DOCUMENT_COMPARISON.csv": "fbaafe0f78aa5a7be90275c7c251cc570af59e32bcb9cf17ec9ae6682d889362",
+    "render_figures.py": "9895ef6839386c62abc33003dc7df0d35bc35f7255164727ba06bb854791d35f",
+    "VERIFICATION_ACCURACY.md": "e4934f82d64d1c8f04ab8f2d4e9faea9e1a23aa6c8e78f00c8f05582c9c5ae2a",
+    "VERIFICATION_ALIGNMENT.csv": "988d0e63869b2525fb1e45b51beedd2d39defcd0be461956701c3e57d8d59e2b"
+  }
+}

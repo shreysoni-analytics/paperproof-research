@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "PaperProof Capture",
+  "version": "0.2.0",
+  "minimum_chrome_version": "116",
+  "description": "Review and save an inert snapshot of content already rendered in the current tab.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Capture with PaperProof" },
+  "background": { "service_worker": "background.js" },
+  "incognito": "not_allowed"
+}

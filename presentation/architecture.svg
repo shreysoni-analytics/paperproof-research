@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">PaperProof architecture and adaptive recovery pipeline</title>
+  <desc id="desc">Inputs pass through FastAPI into a local worker, which runs the frozen engine offline in sandboxed Chrome. Verification drives bounded candidate selection. Reports and PDFs return to the workspace. The Research Lab loads separate frozen metrics and evidence.</desc>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#81a39f"/></marker>
+  </defs>
+  <rect width="1440" height="860" fill="#11171e"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="64" y="70" fill="#73e1ba" font-size="17" font-weight="700" letter-spacing="2">PAPERPROOF RESEARCH STUDIO</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="63" y="141" fill="#eff6fb" font-size="50" font-weight="700" letter-spacing="-1.5">From webpage to inspectable PDF</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="66" y="180" fill="#9eafb9" font-size="21">Local application workflow using the frozen recovery engine</text>
+
+  <rect x="64" y="224" width="377" height="105" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="86" y="263" fill="#eff6fb" font-size="23" font-weight="650">Source input</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="86" y="298" fill="#aebec8" font-size="17">HTML · snapshot ZIP · HTTPS · demos</text>
+  <path d="M441 276H493" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="500" y="224" width="396" height="105" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="522" y="263" fill="#eff6fb" font-size="23" font-weight="650">FastAPI · loopback only</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="522" y="298" fill="#aebec8" font-size="17">Validate input and queue a local job</text>
+  <path d="M896 276H947" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="954" y="224" width="422" height="105" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="976" y="263" fill="#eff6fb" font-size="23" font-weight="650">Isolated worker</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="976" y="298" fill="#aebec8" font-size="17">Offline replay in sandboxed Chrome</text>
+  <path d="M1165 329V374" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+
+  <rect x="64" y="381" width="1312" height="229" rx="16" fill="#152622" stroke="#3e7265" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="88" y="425" fill="#73e1ba" font-size="17" font-weight="700" letter-spacing="2">FROZEN ADAPTIVE LOCAL RECOVERY</text>
+  <rect x="87" y="453" width="286" height="129" rx="12" fill="#18312f" stroke="#4ba78e" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="105" y="489" fill="#eff6fb" font-size="23" font-weight="650">Inventory and policy</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="105" y="526" fill="#aebec8" font-size="17">Identify units and infer</text><text font-family="Segoe UI, Arial, sans-serif" x="105" y="551" fill="#aebec8" font-size="17">their export policy</text>
+  <path d="M373 518H400" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="407" y="453" width="284" height="129" rx="12" fill="#18312f" stroke="#4ba78e" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="425" y="489" fill="#eff6fb" font-size="23" font-weight="650">Verify default</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="425" y="526" fill="#aebec8" font-size="17">Check structure, visual</text><text font-family="Segoe UI, Arial, sans-serif" x="425" y="551" fill="#aebec8" font-size="17">evidence and function</text>
+  <path d="M691 518H718" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="725" y="453" width="285" height="129" rx="12" fill="#18312f" stroke="#4ba78e" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="743" y="489" fill="#eff6fb" font-size="23" font-weight="650">Diagnose and search</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="743" y="526" fill="#aebec8" font-size="17">Generate and verify</text><text font-family="Segoe UI, Arial, sans-serif" x="743" y="551" fill="#aebec8" font-size="17">bounded local candidates</text>
+  <path d="M1010 518H1037" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="1044" y="453" width="308" height="129" rx="12" fill="#18312f" stroke="#4ba78e" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="1062" y="489" fill="#eff6fb" font-size="23" font-weight="650">Select or retain default</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="1062" y="526" fill="#aebec8" font-size="17">Record gains, losses and</text><text font-family="Segoe UI, Arial, sans-serif" x="1062" y="551" fill="#aebec8" font-size="17">remaining uncertainty</text>
+  <path d="M1165 610V661" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+
+  <rect x="64" y="669" width="377" height="115" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="86" y="708" fill="#eff6fb" font-size="23" font-weight="650">Frozen research artifacts</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="86" y="745" fill="#aebec8" font-size="17">Phase 3D metrics and archived PDFs</text>
+  <path d="M441 726H493" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="500" y="669" width="396" height="115" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="522" y="708" fill="#eff6fb" font-size="23" font-weight="650">React workspace and lab</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="522" y="745" fill="#aebec8" font-size="17">Live job evidence and archived findings</text>
+  <path d="M954 726H903" fill="none" stroke="#81a39f" stroke-width="2.3" marker-end="url(#arr)"/>
+  <rect x="954" y="669" width="422" height="115" rx="15" fill="#1a232d" stroke="#394752" stroke-width="1.5"/>
+  <text font-family="Segoe UI, Arial, sans-serif" x="976" y="708" fill="#eff6fb" font-size="23" font-weight="650">Job evidence</text>
+  <text font-family="Segoe UI, Arial, sans-serif" x="976" y="745" fill="#aebec8" font-size="17">PDFs · rendered pages · integrity reports</text>
+</svg>

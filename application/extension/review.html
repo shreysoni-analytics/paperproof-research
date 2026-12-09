@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperProof Capture</title>
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="4" fill="#d8eb97"/>
+      <path d="M9 6h10l4 4v14H9zM18 6v5h5M12 14h8M12 18h3m2 .5 1.5 1.5 3-4" fill="none" stroke="#2a3620" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <strong>PaperProof Capture</strong>
+    <span>Local Chrome extension</span>
+  </header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Capture from Chrome</p>
+      <h1>Save what’s already on the page.</h1>
+      <p>Capture the webpage you opened this extension from. Review the result and save an HTML snapshot to import into PaperProof.</p>
+    </header>
+    <section id="capture-start" class="start" aria-label="Capture source tab">
+      <button id="capture" type="button" class="primary">Capture this tab</button>
+      <p>Capture runs on demand. Open any sections you want to keep in your browser first.</p>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <section id="review" hidden>
+      <header class="capture-heading">
+        <div><p class="eyebrow">Captured source</p><h2 id="capture-title"></h2><p id="capture-origin"></p></div>
+        <button id="clear" type="button" class="secondary">Discard capture</button>
+      </header>
+      <p id="counts" class="counts"></p>
+      <div class="review-grid">
+        <section aria-labelledby="preview-label" class="preview-panel">
+          <h3 id="preview-label">Snapshot preview</h3>
+          <p>Review the included text and layout. Links are inactive in this preview.</p>
+          <iframe id="preview" sandbox="" title="Redacted snapshot preview"></iframe>
+        </section>
+        <section class="tools" aria-labelledby="tools-label">
+          <h3 id="tools-label">Prepare the local snapshot</h3>
+          <p>Remove personal details or confidential content before saving. Pattern-based redaction is limited.</p>
+
+          <details>
+            <summary>Exclude sections</summary>
+            <p id="section-note">Clearing a checkbox removes that section and its contents.</p>
+            <div id="sections" class="sections"></div>
+          </details>
+
+          <div class="redaction">
+            <label for="phrase">Redact a word or phrase</label>
+            <div class="phrase-row">
+              <input id="phrase" type="password" autocomplete="off" maxlength="220" spellcheck="false" placeholder="Enter the exact wording">
+              <button id="redact" type="button" class="secondary">Redact</button>
+            </div>
+            <p id="redaction-status">Case-insensitive. Review the updated preview.</p>
+            <button id="undo" type="button" class="quiet" hidden>Undo last redaction</button>
+          </div>
+
+          <div class="link-review">
+            <label class="check"><input id="links" type="checkbox"><span>Keep the reviewed HTTPS link destinations</span></label>
+            <p>Links are omitted by default. Only simple HTTPS destinations without queries, fragments or credentials are eligible.</p>
+            <details id="link-list"><summary>Review eligible destinations</summary><ul id="destinations"></ul></details>
+          </div>
+
+          <div class="save">
+            <label class="check"><input id="approval" type="checkbox"><span>I reviewed this snapshot and removed sensitive information.</span></label>
+            <button id="save" type="button" class="primary" disabled>Save sanitized HTML</button>
+            <p>Import the saved file into PaperProof using Audit an existing PDF or Generate and recover a PDF.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Neutral source identifiers
+
+Use the predetermined case ID and a DOM locator for each unit. A locator starts at the first child of the HTML root and lists lowercase local tag names, with a colon and the one-based index among siblings with that same tag name. Join segments with slash. Keep exact locators, a heading or row/column context, and the independent source text or description in the private working record. An opaque unit identifier consists of the first 24 lowercase hexadecimal characters of SHA-256 over UTF-8 case ID, one NUL byte, and UTF-8 locator. A reviewer may submit the locator alone. An optional supplied ID must agree with it. If a reviewer-defined unit is absent from the extraction inventory, keep the annotation, and record the lack of a prediction as unresolved.
+
+Each review packet uses opaque export IDs. Mark observations and comparative layout by those IDs, not by the suspected arm. Use the unmodified packet receipt. Neither a matching phrase elsewhere on the page nor a summary count establishes the identity of a source unit.

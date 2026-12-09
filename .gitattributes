@@ -1,0 +1,2 @@
+# Keep the bytes in all SHA-256 receipts intact on checkout.
+* -text

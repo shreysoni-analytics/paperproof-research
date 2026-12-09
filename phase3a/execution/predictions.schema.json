@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaperProof four-arm predictions",
+  "type": "object",
+  "required": ["schema", "cases"],
+  "properties": {
+    "schema": {"const": "paperproof.predictions.v1"},
+    "cases": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": ["kind", "inventory_state", "arms"],
+      "properties": {
+        "kind": {"enum": ["synthetic", "public_snapshot"]},
+        "inventory_state": {"enum": ["ok", "failed"]},
+        "arms": {
+          "type": "object", "additionalProperties": false,
+          "required": ["default", "screen", "blanket", "adaptive"],
+          "properties": {
+            "default": {"$ref": "#/$defs/arm"}, "screen": {"$ref": "#/$defs/arm"},
+            "blanket": {"$ref": "#/$defs/arm"}, "adaptive": {"$ref": "#/$defs/arm"}
+          }
+        }
+      }
+    },
+    "arm": {
+      "type": "object",
+      "required": ["state", "pdf", "units"],
+      "properties": {
+        "state": {"enum": ["ok", "verification_failed", "export_failed", "blocked"]},
+        "pdf": {"type": ["string", "null"]},
+        "pdf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "rendered_pages": {"type": "array", "items": {"type": "string"}},
+        "units": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[0-9a-f]{24}$"},
+          "additionalProperties": {
+            "type": "object", "required": ["status", "structural", "visual", "functional", "page", "rectangle"],
+            "properties": {
+              "status": {"enum": ["verified", "failed", "uncertain"]},
+              "structural": {"type": "object"}, "visual": {"type": "object"}, "functional": {"type": "object"},
+              "page": {"type": ["integer", "null"]}, "rectangle": {"type": ["array", "null"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}
