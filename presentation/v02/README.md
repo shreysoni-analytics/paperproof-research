@@ -1,4 +1,4 @@
-# PaperProof v0.2 browser evidence
+# PaperProof v0.2.0 browser evidence
 
 These captures come from the local development application and Chromium extension. All displayed documents and site origins in the captures are synthetic test fixtures.
 

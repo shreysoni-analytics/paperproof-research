@@ -1,6 +1,6 @@
 {
   "archived_synthetic_pdf_count": 12,
-  "byte_count_excluding_manifest": 5732230,
+  "byte_count_excluding_manifest": 5738796,
   "file_count_excluding_manifest": 200,
   "files": {
     ".gitattributes": {
@@ -17,7 +17,7 @@
     },
     "CITATION.cff": {
       "bytes": 338,
-      "sha256": "c4b376676c8a5c95177f122ea515acfe5782e6298ecc77054210e46c9c26f92e"
+      "sha256": "a9935f97727beb48cff3f183134bfe10ec2824cc11a37967be6f84dde573b3e4"
     },
     "Engine_Input/assets/s01.html": {
       "bytes": 815,
@@ -80,16 +80,16 @@
       "sha256": "496e6d217747e0895e43acd54c3c7f3eed6613c9ff6b47bd74ad1cf966b5df77"
     },
     "README.md": {
-      "bytes": 9896,
-      "sha256": "728f499aaa7fac2cf9316251acfdc2bdc2bab66bf4c14362453dd8c65c837d7b"
+      "bytes": 12726,
+      "sha256": "aa582488c63402ed749502bfe1b443914aeaf771d3c8a290d5ad6ebd78abccfb"
     },
     "RELATED_WORK.md": {
       "bytes": 5081,
       "sha256": "6d3aa3c9a4d7dd7ee751813d0ca87738369609df7d3372f0f2b3d37f9a93b773"
     },
     "RELEASE_CHECKLIST.md": {
-      "bytes": 1907,
-      "sha256": "e9c2c7813fe71bb3434686421fd8df7b1c9784ee45070413d3b2d25c3d56ad9e"
+      "bytes": 2293,
+      "sha256": "53ea6874a3e2dc08a076ea081aa95215f7080a5288f416b6e3344ee72515dd86"
     },
     "RESEARCH_LIMITATIONS.md": {
       "bytes": 1877,
@@ -100,8 +100,8 @@
       "sha256": "9968153a42349ec593d53340fe74a89f2a8e02dc24c0f45466cd0e66a1d9db28"
     },
     "TEST_REPORT.md": {
-      "bytes": 9661,
-      "sha256": "0cf849119768fb51959adc31e3dfba82337704bab4888c17ecef5e1b085993aa"
+      "bytes": 12314,
+      "sha256": "98673539b6d69d8bc9a9e117ac3046f1d50757cacdb08420bed5a6b86b17b0f8"
     },
     "THIRD_PARTY_NOTICES.md": {
       "bytes": 2881,
@@ -136,16 +136,16 @@
       "sha256": "f39235cf30da40cceb2b0c68dd02d01c4b8a2aabcbb1455342d4a2d4dffabfce"
     },
     "application/PROACTIVE_REVIEW.md": {
-      "bytes": 5537,
-      "sha256": "11b1b964776125f5ca8e491009595f9d20bce96cc7a4ee35653c196bce0da7a1"
+      "bytes": 5722,
+      "sha256": "8441e62a23e55064d39c22077c5ecb46adfe05f8334e54a29334cd98b2de2f5b"
     },
     "application/Start-PaperProof.ps1": {
       "bytes": 2386,
       "sha256": "eddfbc8829a2123eebb4c4ad55d5879c1b0679db9b47db57f39e91c9ac7a324a"
     },
     "application/V02_VALIDATION.md": {
-      "bytes": 6255,
-      "sha256": "40cb328f9184e14f586d22f28c6ca5dcd6a64cc30bba5ed3a3ab4046ea4d65e2"
+      "bytes": 6765,
+      "sha256": "ef02c22c5e0789eac6e38a3e12abe565f507fe62ee8c102d39503c67e5990f74"
     },
     "application/backend/__init__.py": {
       "bytes": 44,
@@ -800,12 +800,12 @@
       "sha256": "148e1595a767f46392ba72dcd12ca1a615e261156fb30f5335934e14d1f2395a"
     },
     "presentation/v02/README.md": {
-      "bytes": 1031,
-      "sha256": "a29dca18b111bae0409e61c96115bf2542cf0a89425e54e0644a407d1edf505b"
+      "bytes": 1033,
+      "sha256": "8fa198abceeda9c5d0539ca7c70f289f7eb9535d962971fffb91cb43e1be78b7"
     }
   },
   "frozen_engine_manifest_sha256": "f2cecba1dec119845216a8bf176f32df4b557589ac6d5f62a6f7692f3853916a",
   "historical_prediction_sha256": "e6b4aa9ead62ba92c67acac718f5ca2171a07f643e9c792742abdf6511062fc9",
   "schema": "paperproof.public-release-integrity.v1",
-  "scope": "Local v0.2 development candidate. The published v0.1.0 receipt remains in its annotated tag."
+  "scope": "Public PaperProof v0.2.0 source, licensed eligible research materials, and verified frozen research subset."
 }

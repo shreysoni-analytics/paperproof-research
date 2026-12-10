@@ -2,6 +2,10 @@
 
 These checks are local development tests. The published `v0.1.0` tree, frozen engine, sealed predictions and exploratory evaluation are preserved independently.
 
+## User-reported manual acceptance
+
+For v0.2.0, the user reported successful manual checks of automatic monitoring, Chrome's side panel, the review interface, audited export, and the persistent review inbox. The automated results below were recorded separately.
+
 ## Labelled PDF audit checks
 
 The application was tested on three authored synthetic document structures: operating instructions, a list of library services, and a passenger notice with repeated text. Before classifying any PaperProof results, the test specified missing, changed, present and repeated passages. It then checked the independent Chrome-produced PDFs with PyMuPDF and compared the app’s per-unit decisions.
@@ -23,7 +27,7 @@ The extension's print-risk signals have a separate standard of evidence. In two 
 
 ## IRS FAQ regression
 
-The previous expanded and collapsed manual prints were compared with their common approved snapshot. Both original PDF hashes matched. The expanded PDF still had 0 substantive flags, 4 raw warnings associated with controls, and 41 unresolved items. The collapsed PDF still had 2 substantive section flags and 41 unresolved items. Both answer passages appeared in the separately generated PDF, which still had 32 unresolved items and two possible text-addition blocks. These answers came from the approved snapshot’s default export. No adaptive candidate was selected. Private snapshots, PDFs and local job records are excluded from this development branch.
+The previous expanded and collapsed manual prints were compared with their common approved snapshot. Both original PDF hashes matched. The expanded PDF still had 0 substantive flags, 4 raw warnings associated with controls, and 41 unresolved items. The collapsed PDF still had 2 substantive section flags and 41 unresolved items. Both answer passages appeared in the separately generated PDF, which still had 32 unresolved items and two possible text-addition blocks. These answers came from the approved snapshot’s default export. No adaptive candidate was selected. The release excludes the retained snapshots, PDF uploads and local job records.
 
 ## Public webpage demonstrations
 
@@ -46,6 +50,8 @@ These are single-scan observations, independent of native print completeness. Th
 - The new Chromium extension suite passed activation of approved sites, absence of monitoring on an unapproved site, removal from the allowlist, dynamic disclosure and loading signals, deduplication, sensitive-page screening, restart persistence, search, review, dismissal, deletion and clear-all. It also completed an authenticated export to the actual local service and checked that a stopped service produced an explicit message without creating another audit.
 - The extension harness granted its synthetic origins in a temporary manifest to exercise the application without automating Chrome's permission dialog. It used the shipped side-panel document at 380 pixels and checked the installed side-panel path. Native toolbar interaction and the physical Chrome permission dialog were not automated. The app's per-site allowlist and script deregistration were exercised independently.
 - The small synthetic page inspected 9 nodes in 2.7 ms. After adding 1,500 nodes, inspection stopped at 500 and took 11.4 ms. These observations exclude DOM layout triggered elsewhere, the browser's process memory and extension startup, and are not a browser-wide performance benchmark. The native Chromium PDF command emitted an `afterprint` receipt. The test did not infer a saved PDF from the receipt.
+
+The v0.2.0 release rerun reproduced the labelled audit, the print-risk false alarm, and the IRS regression. The rerun scanned the 9-node fixture in 5.3 ms and stopped at 500 sampled nodes in 2.4 ms on the larger fixture. [Final checks](../TEST_REPORT.md)
 
 See the [captured screens and browser walkthrough](../presentation/v02/README.md).
 

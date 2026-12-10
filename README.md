@@ -1,38 +1,66 @@
 # PaperProof
 
-The local `v0.2` development branch adds an opt-in Chrome side panel, review inbox and audited browser export. The published release and the experimental evidence described below are available from the preserved `v0.1.0` tag. [v0.2 installation and workflow](application/PROACTIVE_REVIEW.md) · [Validation](application/V02_VALIDATION.md) · [Screens and demonstration](presentation/v02/README.md)
+**Spot webpage content that may disappear in print.** PaperProof’s Chrome extension inspects sites you opt in to and flags risks such as closed disclosures, print styles that hide content, and clipped sections. The side panel shows what it found, and a local inbox lets you review earlier findings.
 
-**Inspect what a webpage loses when it becomes a PDF.** PaperProof is a local research prototype for auditing an existing PDF against a reviewed webpage snapshot and comparing new Chromium exports. It groups potential losses by section and keeps item-level evidence and uncertainty available.
+Use **Save with PaperProof** to generate and audit a PDF from an approved snapshot, or compare a PDF you already saved. PaperProof Review groups findings by section, shows the supporting evidence, and lets you generate and re-audit a separate PDF while keeping the original bytes. [v0.2.0 release](https://github.com/shreysoni-analytics/paperproof-research/releases/tag/v0.2.0) · [Screenshots and Chrome walkthrough](presentation/v02/README.md)
 
-![PaperProof workspace showing a section finding in an existing PDF audit](presentation/06-audit-sections.png)
+<img src="presentation/v02/01-chrome-side-panel.png" width="306" alt="PaperProof's Chrome side panel showing two potential print risks, each explicitly marked as having no PDF comparison">
+
+## What a finding means
+
+- **Potential print risk** comes from page structure or CSS. A later print rule may preserve the flagged passage. A quiet scan can miss a problem.
+- **PDF audit finding** comes from a comparison with an actual PDF. PaperProof surfaces missing or impaired evidence, including changed values. An unmatched passage may reflect extraction trouble. Review the rendered PDF before recording **Confirm loss after review**.
+- **Native Chrome print cue** indicates that Chrome signaled preview or printing. It cannot verify a save or read the resulting file. Select the PDF in the local app to audit it.
+
+![PaperProof Review showing a missing passage, a changed value, and the source evidence](presentation/v02/04-section-evidence.png)
 
 ## Why it exists
 
 The project began on Day 6 of the *7 Days, 7 Challenges* research series. A reported Puppeteer case described a PDF that rendered successfully while omitting content visible in the browser, including portions of a table. Chromium’s documented print-media default, together with print-specific CSS, makes the browser and PDF genuinely different representations. Missing text, covered text and unusable links require different checks. [Puppeteer issue #4647](https://github.com/puppeteer/puppeteer/issues/4647) · [Playwright PDF documentation](https://playwright.dev/python/docs/api/class-page#page-pdf)
 
-## Run locally on Windows
+## Install and pair on Windows
 
-Install CPython 3.14 with the `py` launcher, Node.js 24 with npm, and current stable Google Chrome. From the project root, run:
+Install current stable Google Chrome, CPython 3.14 with the `py` launcher, and Node.js 24 with npm. Download or clone the release, then open `chrome://extensions`, enable **Developer mode**, and **Load unpacked** from `application/extension`. Pin the extension. For an existing unpacked installation, reload it from that page.
 
-```powershell
-powershell.exe -ExecutionPolicy Bypass -File .\application\Start-PaperProof.ps1
-```
+1. Open the PaperProof toolbar icon on a public HTTPS page. Choose **Monitor this site** and approve that specific site in Chrome. You can pause monitoring or revoke access from the side panel.
+2. For audited exports, copy the extension ID from **Monitoring and privacy**. Run the following from the project root, replacing the example argument.
 
-Open [127.0.0.1:8040](http://127.0.0.1:8040/). Startup installs the pinned packages, builds the interface, and binds to loopback. Live jobs run with Chrome’s browser sandbox enabled and record the browser version. Stop with Ctrl+C. Use `-Port 8042` to choose another port and `-UseExistingBuild` to reuse a build.
+   ```powershell
+   powershell.exe -ExecutionPolicy Bypass -File .\application\Start-PaperProof.ps1 -ExtensionId '<your-extension-id>'
+   ```
 
-To audit an existing PDF, save an approved snapshot of the webpage, upload both files, and review the source preview. Open a flagged section to inspect its individual text, links or table evidence. For a matched pair, **Generate and re-audit a separate PDF** creates a new document from the approved source, checks it again, and reports restored, unresolved and newly visible content. The original remains available from its audit. [Audit workflow](application/PDF_AUDIT.md) · [Chrome extension setup](application/extension/README.md) · [Development regression](application/FINAL_RELIABILITY.md)
+3. In **Local app connection**, enter the app port (default 8040) and the session key printed in the terminal. Select **Pair local app**. Choose **Review and save a PDF** from the side panel, review and approve the snapshot, then select **Save with PaperProof**.
+
+To work with files only, start the app without `-ExtensionId`, open [127.0.0.1:8040](http://127.0.0.1:8040/), and upload an approved snapshot and your PDF. **Generate and re-audit a separate PDF** is available for a matched pair. [Complete installation, pairing and upgrade guide](application/PROACTIVE_REVIEW.md) · [Existing-PDF workflow](application/PDF_AUDIT.md)
 
 To compare exports, choose **Demos**, a UTF-8 HTML file, a saved webpage ZIP, or a public HTTPS address. An explicit required or excluded override creates a separate guided run. The frozen exploratory evaluation used inferred policy only. [Input formats, tests and reproduction](docs/REPRODUCTION.md) · [Local API](application/API.md)
 
 ## Architecture and method
 
-![PaperProof application architecture and frozen recovery pipeline](presentation/architecture.svg)
+```mermaid
+flowchart LR
+    A["Approved site in Chrome"] --> B["Opt-in inspection"]
+    B --> C["Side panel and local inbox"]
+    A --> D["User reviews and approves a snapshot"]
+    D --> E["Paired localhost app"]
+    E --> X["Offline Chromium export"]
+    X --> F["PDF verification"]
+    G["Uploaded PDF and approved snapshot"] --> F
+    F --> H["PaperProof Review"]
+    H -->|"Optional regeneration and re-audit"| X
+```
 
-React displays the workspace and FastAPI manages bounded local jobs. Playwright replays an offline source, and PyMuPDF supplies raster and PDF evidence. The application adapter checks the frozen engine hash before executing it. The Research Lab reads the frozen evaluation separately from current jobs.
+Automatic monitoring keeps risk metadata in the Chrome profile. Only a user-approved snapshot goes to the paired loopback app. FastAPI manages bounded local jobs, Playwright replays the snapshot offline, and PyMuPDF supplies the PDF evidence. The app verifies the frozen engine hash before it runs. The Research Lab loads archived results separately. [Application architecture](application/ARCHITECTURE.md) · [Engine diagram](presentation/architecture.svg) · [Capture and pairing privacy](application/extension/PRIVACY.md)
 
 Adaptive Local Recovery inventories source units and infers required, optional, excluded or uncertain policy. It exports a Chromium baseline and verifies content using structural, visual and functional evidence where supported. Localized diagnoses produce a bounded set of candidate interventions. The engine exports and verifies each candidate from clean state, weighs required gains against losses and unwanted restoration, and retains the default when no candidate qualifies. See the [architecture notes](application/ARCHITECTURE.md) and [frozen method and thresholds](phase2/RESEARCH_PROTOCOL.md).
 
-## Application validation on the IRS FAQ
+## v0.2.0 validation
+
+**User-reported manual acceptance:** The user reported successful checks of automatic monitoring, the Chrome side panel, PaperProof Review, audited export, and inbox persistence.
+
+The PDF-audit check found all **3 known defects** in **10 authored passages**, with **0 false defect alerts** and **2 abstentions** on repeated passages. Verification coverage was **8/10**. In a separate two-case print-risk check, the monitor raised **one true alert and one false alarm**. A later print rule kept the passage visible in the false-alarm case. These are targeted checks. [Validation and test methods](application/V02_VALIDATION.md)
+
+### IRS FAQ replay
 
 Two PDFs printed from the IRS FAQ were audited against the same approved snapshot with two answers expanded. Both originals contained all ten question headings and were preserved byte-for-byte.
 
@@ -73,6 +101,8 @@ Adaptive **positive verification precision** was **200/201 (99.5%)** among posit
 The app can rerun the same synthetic sources locally. [Application and research screenshots](presentation/README.md) · [Release integrity manifest](RELEASE_INTEGRITY.json)
 
 ## Limits, related work and reproduction
+
+The monitor samples the page and its accessible CSS. It can miss content in frames, shadow DOM, or areas outside the sample. A PDF generated from a sanitized snapshot can differ from Chrome’s native print of the original page. The verifier can abstain on repeated text, complex geometry, or weak PDF evidence. The local backend is designed for a single user. [Practical limitations](application/PROACTIVE_REVIEW.md#known-limits) · [Security](SECURITY.md)
 
 This is a small exploratory study with one AI-assisted reviewer and a procedurally separated workflow. Live inputs can have missing resources, ambiguous author intent or unverifiable structure. The viewer uses raster evidence and PDF downloads preserve the original bytes. See [research limitations](RESEARCH_LIMITATIONS.md), [application limitations](application/KNOWN_LIMITATIONS.md) and [local security scope](SECURITY.md).
 

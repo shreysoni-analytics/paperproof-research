@@ -5,6 +5,6 @@ type: software
 authors:
   - given-names: "Shrey Kalpen"
     family-names: "Soni"
-version: "0.1.0"
+version: "0.2.0"
 repository-code: "https://github.com/shreysoni-analytics/paperproof-research"
 license: AGPL-3.0-only

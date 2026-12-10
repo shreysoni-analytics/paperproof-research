@@ -1,11 +1,11 @@
-# PaperProof v0.2 development guide
+# PaperProof v0.2.0 setup and workflow
 
 PaperProof adds an opt-in Chrome side panel and a local review inbox. They distinguish page risks from audit evidence. A completed print or a browser event gives no information about the contents of a saved PDF. Use the existing-PDF workflow for a file you saved, or approve a snapshot for an audited PaperProof export.
 
 ## Install locally
 
-1. Use the local `v0.2` branch. Install current Google Chrome, CPython 3.14 with `py`, and Node.js 24.
-2. Open `chrome://extensions`, enable Developer mode, and load `application/extension` unpacked. Reload that extension after switching branches or updating its files. Avoid running both copies on the same profile. Pin PaperProof to the toolbar.
+1. Download the [v0.2.0 GitHub release](https://github.com/shreysoni-analytics/paperproof-research/releases/tag/v0.2.0) or check out the `v0.2.0` tag. Install current Google Chrome, CPython 3.14 with `py`, and Node.js 24.
+2. Open `chrome://extensions`, enable Developer mode, and load `application/extension` unpacked. Reload an existing unpacked copy if the files changed in place. Pin PaperProof to the toolbar.
 3. Select an ordinary HTTPS webpage and open the toolbar icon. The Chrome side panel shows the current site. Choose **Monitor this site** and approve that specific host in Chrome. Opening PaperProof leaves monitoring disabled until you grant it.
 4. Use **Remove site access** to revoke a host and **Monitoring and privacy** to pause all monitoring. The inbox offers search, filtering, review, dismissal, deletion and clearing. The default history limit is 150 entries for 14 days.
 
@@ -16,6 +16,8 @@ powershell.exe -ExecutionPolicy Bypass -File .\application\Start-PaperProof.ps1 
 ```
 
 Start without `-ExtensionId` to keep manual PDF and snapshot uploads available with the extension bridge disabled. Use `-Port 8052` or another unused port when running alongside v0.1.0. Enter the same port and the session key printed by startup in **Local app connection**. Use a fresh data directory with `PAPERPROOF_DATA` when testing against existing local job history.
+
+The repository release is v0.2.0. It includes Chrome extension build 0.2.1, the build used for acceptance testing.
 
 ## Save and review
 

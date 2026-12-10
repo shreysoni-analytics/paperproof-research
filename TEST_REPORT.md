@@ -1,5 +1,23 @@
 # Final release verification
 
+## v0.2.0 publication checks
+
+On December 9, 2026, the user reported successful manual acceptance of automatic monitoring, the Chrome side panel, PaperProof Review, audited export, and inbox persistence. The release uses the same application and Chrome extension code as the accepted development commit. The changes for publication are documentation, citation metadata, and the integrity manifest.
+
+| Check | Result |
+|---|---|
+| Automated regressions and build | 32 backend, 9 frozen-protocol, and 5 frontend tests passed. The production build and `pip check` passed. Pytest emitted two existing dependency deprecation notices. |
+| Browser and extension | Manual capture, approved-site monitoring, inbox persistence, authenticated export, offline handling, existing-PDF audits, and mapped PDF evidence passed automated browser checks. The extension suite used temporary fixture grants. |
+| Labelled audit | 3 of 3 known defects detected across 10 passages, 0 false defect alerts, 2 abstentions, and 8 of 10 passages resolved. |
+| Print-risk check | One true alert and one false alarm across two controlled CSS cases. The synthetic scan took 5.3 ms for 9 nodes and 2.4 ms for a scan capped at 500 nodes. These are individual observations. |
+| IRS FAQ replay | Original PDF hashes matched. The expanded original had 0 substantive section flags and the collapsed original had 2. The regenerated PDF still had 32 unresolved items. |
+| Pairing and input safeguards | Tests passed for rejecting incorrect origins and credentials, limiting approved requests, ZIP bounds, and rejecting private capture destinations. The extension's only outbound request path is the authenticated, numeric-loopback bridge for approved exports and status. |
+| Dependency advisories | npm reported zero known advisories for the checked lockfile. `pip-audit` reported zero known advisories for the 19 pinned runtime packages. |
+| Release privacy and scope | New release text, five v0.2 screenshots, and sampled frames and metadata from the walkthrough were reviewed. The detected record-like value was a synthetic booking reference in a test. The release excludes private snapshots, job files, pairing keys, and IRS PDFs. |
+| Preservation and licensing | All 82 frozen source and research paths matched v0.1.0 byte-for-byte. The engine, evaluator, and 12 archived PDFs verified. The existing software license, research terms, attribution and third-party notices matched their v0.1.0 bytes. |
+
+See the [v0.2 validation and known limitations](application/V02_VALIDATION.md), [browser evidence](presentation/v02/README.md), and [release integrity manifest](RELEASE_INTEGRITY.json).
+
 ## Publication checks
 
 On December 9, 2026, all 31 backend, 5 frontend and 9 frozen-protocol tests passed. The Chrome extension suite and both browser workflows passed, including desktop and mobile PDF auditing and downloads, with no unexpected page errors. The isolated candidate built successfully using the documented Windows startup script and passed `pip check`. The IRS summary was checked against the retained reports and original PDF checksums. [Application regression](application/FINAL_RELIABILITY.md)
